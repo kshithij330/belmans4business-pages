@@ -1,0 +1,3989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belmans LMS — Premium Learning Management System</title>
+  <meta name="description" content="Transform your expertise into a thriving online business with our premium LMS setup, maintenance, and video editing services.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+:root {
+  --pearl: #F8FAFC;
+  --blue-primary: #2563EB;
+  --blue-dark: #1E40AF;
+  --blue-light: #DBEAFE;
+  --indigo: #4F46E5;
+  --slate-800: #1E293B;
+  --slate-600: #475569;
+  --slate-400: #94A3B8;
+  --slate-200: #E2E8F0;
+  --white-70: rgba(255, 255, 255, 0.7);
+  --white-40: rgba(255, 255, 255, 0.4);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+button,
+label,
+span,
+li,
+input,
+textarea,
+select,
+option,
+textarea,
+i {
+  font-family: 'Poppins', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: var(--pearl);
+  color: var(--slate-600);
+  overflow-x: hidden;
+}
+
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out;
+}
+
+.hero-slide.active {
+  opacity: 1;
+}
+
+.hero-slide .slide-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: kenBurns 8s ease-in-out infinite alternate;
+}
+
+@keyframes kenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(248, 250, 252, 0.4), rgba(248, 250, 252, 0.15));
+}
+
+.flip-container {
+  perspective: 1000px;
+  display: inline-block;
+}
+
+#flip-text {
+  display: inline-block;
+  transition: all .6s cubic-bezier(.23, 1, .32, 1);
+  transform-origin: center bottom;
+  backface-visibility: hidden;
+}
+
+.flip-out {
+  opacity: 0;
+  transform: rotateX(-90deg) translateY(-20px);
+}
+
+.flip-in {
+  animation: flipIn .6s cubic-bezier(.23, 1, .32, 1) forwards;
+}
+
+@keyframes flipIn {
+  from {
+    opacity: 0;
+    transform: rotateX(90deg) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: rotateX(0) translateY(0);
+  }
+}
+
+.hero-card {
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 2.5rem;
+  padding: 2rem;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 1024px) {
+  .hero-card {
+    padding: 2.5rem 3rem;
+  }
+}
+
+.hero-content-panels {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--slate-200);
+  overflow: hidden;
+}
+
+.hero-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue-primary), var(--indigo));
+  width: 0%;
+  transition: width .1s linear;
+}
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .4rem 1rem;
+  border-radius: 9999px;
+  background: var(--blue-light);
+  color: var(--blue-primary);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: var(--slate-800);
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--blue-primary), var(--indigo));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.suitable-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+@media (max-width: 1023px) {
+  .suitable-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .suitable-grid {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+}
+
+.suitable-img-card {
+  position: relative;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  min-height: 420px;
+  cursor: pointer;
+  transition: all .6s cubic-bezier(.23, 1, .32, 1);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.suitable-img-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+}
+
+.suitable-img-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  transition: transform .8s ease;
+}
+
+.suitable-img-card:hover img {
+  transform: scale(1.08);
+}
+
+.suitable-img-card .card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.2) 50%, transparent 100%);
+  transition: background .5s ease;
+}
+
+.suitable-img-card:hover .card-overlay {
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.5) 60%, rgba(15, 23, 42, 0.2) 100%);
+}
+
+.card-icon-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  transition: all .4s ease;
+}
+
+.suitable-img-card:hover .card-icon-badge {
+  background: rgba(37, 99, 235, 0.2);
+  border-color: rgba(37, 99, 235, 0.4);
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.2);
+}
+
+.card-bottom-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+.card-bottom-content h3 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.card-bottom-content p {
+  font-size: .85rem;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.4;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: all .5s ease .1s;
+}
+
+.suitable-img-card:hover .card-bottom-content p {
+  max-height: 60px;
+  opacity: 1;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: all .5s cubic-bezier(.23, 1, .32, 1) .15s;
+}
+
+.suitable-img-card:hover .card-tags {
+  max-height: 200px;
+  opacity: 1;
+}
+
+.card-tags span {
+  padding: .4rem 1rem;
+  border-radius: 9999px;
+  font-size: .75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all .3s cubic-bezier(.23, 1, .32, 1);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(6px);
+}
+
+.card-tags .info-trigger {
+  cursor: pointer;
+}
+
+.card-tags span:hover {
+  background: rgba(37, 99, 235, 0.45);
+  border-color: rgba(37, 99, 235, 0.6);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+}
+
+.biz-tab-list {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  max-height: 420px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(37, 99, 235, 0.2) transparent;
+  padding-right: .75rem;
+}
+
+.biz-tab-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.biz-tab-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.biz-tab-list::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.2);
+  border-radius: 9999px;
+}
+
+.biz-tab {
+  width: 100%;
+  text-align: left;
+  padding: .6rem 1rem;
+  border-radius: .75rem;
+  border-left: 3px solid transparent;
+  transition: all .3s;
+  color: var(--slate-600);
+  font-size: .85rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.biz-tab:hover {
+  background: rgba(37, 99, 235, 0.05);
+}
+
+.biz-tab.active {
+  background: rgba(37, 99, 235, 0.12);
+  border-left: 3px solid var(--blue-primary);
+  color: var(--blue-primary);
+  font-weight: 700;
+  transform: scale(1.02);
+}
+
+.biz-panel {
+  animation: fadeSlideUp .6s cubic-bezier(.23, 1, .32, 1) forwards;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.biz-panel .biz-earn {
+  margin-top: auto;
+}
+
+.biz-benefits,
+.biz-ideas {
+  list-style: none;
+  padding: 0;
+}
+
+.biz-benefits li,
+.biz-ideas li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: .5rem;
+  font-size: .9rem;
+  color: var(--slate-600);
+  line-height: 1.4;
+}
+
+.biz-benefits li::before,
+.biz-ideas li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: .5rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3b82f6;
+}
+
+.offerings-container {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  position: relative;
+}
+
+.offering-tabs-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 10;
+}
+
+.offer-tab-btn {
+  padding: .75rem 2rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all .4s cubic-bezier(.23, 1, .32, 1);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  background: #fff;
+  color: var(--slate-600);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  cursor: pointer;
+}
+
+.offer-tab-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.offer-tab-btn.active {
+  color: #fff;
+  border-color: transparent;
+  transform: scale(1.05);
+}
+
+.offer-tab-btn[data-theme="blue"].active {
+  background: linear-gradient(135deg, var(--blue-primary), var(--indigo));
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+}
+
+.offer-tab-btn[data-theme="purple"].active {
+  background: linear-gradient(135deg, #7F3CF5, #6D28D9);
+  box-shadow: 0 8px 25px rgba(127, 60, 245, 0.4);
+}
+
+.offer-tab-btn[data-theme="pink"].active {
+  background: linear-gradient(135deg, #EC4899, #BE185D);
+  box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4);
+}
+
+.offering-content {
+  display: none;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all .6s ease;
+}
+
+.offering-content.active {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1023px) {
+  .offering-content.active {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .offering-center-col {
+    order: -1;
+    margin-bottom: 1rem;
+  }
+}
+
+.offering-feature-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  transition: all .3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  background: #fff;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 767px) {
+  .feature-card {
+    padding: 1.25rem;
+  }
+  .feature-card h3 {
+    font-size: 1rem;
+  }
+  .feature-card p {
+    font-size: .85rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .offering-feature-col:first-child .feature-card {
+    text-align: right;
+    align-items: flex-end;
+  }
+  .offering-feature-col:last-child .feature-card {
+    text-align: left;
+    align-items: flex-start;
+  }
+}
+
+.feature-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--slate-800);
+  margin-bottom: .5rem;
+}
+
+.feature-card p {
+  font-size: .9rem;
+  color: var(--slate-600);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.offering-content[data-theme="blue"] .feature-card:hover {
+  border-color: var(--blue-primary);
+}
+
+.offering-content[data-theme="purple"] .feature-card:hover {
+  border-color: #7F3CF5;
+}
+
+.offering-content[data-theme="pink"] .feature-card:hover {
+  border-color: #EC4899;
+}
+
+.offering-center-col {
+  position: relative;
+  z-index: 5;
+}
+
+@keyframes floatImage {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: floatImage 4s ease-in-out infinite;
+}
+
+.delay-1000 {
+  animation-delay: 1s;
+}
+
+.delay-200 {
+  animation-delay: .2s;
+}
+
+.delay-700 {
+  animation-delay: .7s;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.9);
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 15px rgba(37, 99, 235, 0);
+  }
+  100% {
+    transform: scale(0.9);
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.connecting-line-mobile {
+  position: absolute;
+  left: 50% !important;
+  transform: translateX(-50%);
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--slate-200);
+  z-index: 0;
+}
+
+.connecting-line-mobile::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--blue-primary), #7F3CF5);
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 4s ease-out;
+}
+
+.reveal.visible .connecting-line-mobile::after {
+  transform: scaleY(1);
+}
+
+.offering-carousel {
+  border-radius: .5rem;
+  overflow: hidden;
+  aspect-ratio: 1/1;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+  position: relative;
+  transform: scale(1);
+  transition: transform .5s ease;
+  background: var(--slate-200);
+  animation: floatImage 6s ease-in-out infinite;
+}
+
+.offering-carousel:hover {
+  transform: scale(1.02);
+}
+
+@media (min-width: 1024px) {
+  .offering-carousel {
+    aspect-ratio: 1/1;
+    max-height: 380px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .offering-carousel {
+    aspect-ratio: 16/10;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.carousel-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .8s ease-in-out;
+}
+
+.carousel-slide.active {
+  opacity: 1;
+}
+
+.carousel-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  color: #fff;
+  text-align: center;
+}
+
+.carousel-label {
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: block;
+  margin-bottom: .5rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.carousel-dots {
+  display: inline-flex;
+  gap: .5rem;
+  align-items: center;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transition: all .3s ease;
+}
+
+.dot.active {
+  width: 20px;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.glow-card {
+  background: var(--white-70);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(148, 163, 184, 0.4);
+  border-radius: 1.25rem;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all .5s ease;
+}
+
+.glow-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(37, 99, 235, 0.08), transparent 60%);
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+
+.glow-card:hover::before {
+  opacity: 1;
+}
+
+.glow-card:hover {
+  border-color: rgba(37, 99, 235, 0.25);
+  box-shadow: 0 15px 40px rgba(37, 99, 235, 0.1);
+}
+
+@media (max-width: 767px) {
+  .glow-card {
+    padding: 1.5rem !important;
+  }
+  .glow-card h4 {
+    font-size: 1.125rem !important;
+    line-height: 1.5 !important;
+  }
+  .glow-card p {
+    font-size: .875rem !important;
+  }
+  .glow-card .w-14,
+  .glow-card .h-14 {
+    width: 3rem !important;
+    height: 3rem !important;
+  }
+  .glow-card svg {
+    width: 1.5rem !important;
+    height: 1.5rem !important;
+  }
+  .biz-tab-list {
+    max-height: 200px !important;
+  }
+}
+
+.step-circle {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--blue-primary), var(--indigo));
+  box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.12);
+  transition: box-shadow .5s ease;
+}
+
+.step-circle.pulse {
+  animation: stepPulse 2s ease-in-out infinite;
+}
+
+@keyframes stepPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 0 16px rgba(37, 99, 235, 0.06);
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  perspective: 1000px;
+}
+
+@media (max-width: 639px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem;
+  padding: 2.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all .4s cubic-bezier(.23, 1, .32, 1);
+  transform-style: preserve-3d;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(37, 99, 235, 0.15), transparent 70%);
+  transition: opacity .4s ease;
+  pointer-events: none;
+}
+
+.stat-card:hover::before {
+  opacity: 1;
+}
+
+.stat-card:hover {
+  border-color: rgba(37, 99, 235, 0.3);
+  box-shadow: 0 25px 60px rgba(37, 99, 235, 0.15);
+}
+
+.stat-icon-box {
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateZ(30px);
+  transition: transform .4s ease;
+}
+
+.stat-card:hover .stat-icon-box {
+  transform: translateZ(50px) scale(1.1);
+}
+
+.particles-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--blue-primary);
+  opacity: .1;
+  animation: floatParticle 15s linear infinite;
+}
+
+@keyframes floatParticle {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: .2;
+  }
+  90% {
+    opacity: .2;
+  }
+  100% {
+    transform: translate(var(--tx, 100px), var(--ty, -100px)) scale(0);
+    opacity: 0;
+  }
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .4s ease;
+}
+
+.faq-item.open .faq-answer {
+  grid-template-rows: 1fr;
+}
+
+.faq-answer > div {
+  overflow: hidden;
+}
+
+.faq-chevron {
+  transition: transform .3s ease;
+}
+
+.faq-item.open .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.count-up {
+  font-variant-numeric: tabular-nums;
+}
+
+body.js-loaded .reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+body.js-loaded .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.js-loaded .reveal-delay-1 {
+  transition-delay: .1s;
+}
+
+body.js-loaded .reveal-delay-2 {
+  transition-delay: .2s;
+}
+
+body.js-loaded .reveal-delay-3 {
+  transition-delay: .3s;
+}
+
+body.js-loaded .reveal-delay-4 {
+  transition-delay: .4s;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .9rem 2rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--blue-primary), var(--indigo));
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: .95rem;
+  transition: all .4s cubic-bezier(.23, 1, .32, 1);
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+  text-decoration: none;
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 30px rgba(37, 99, 235, 0.4);
+}
+
+.cta-btn-outline {
+  background: transparent;
+  color: var(--blue-primary);
+  border: 2px solid var(--blue-primary);
+  box-shadow: none;
+}
+
+.cta-btn-outline:hover {
+  background: var(--blue-primary);
+  color: #fff;
+  box-shadow: 0 8px 30px rgba(37, 99, 235, 0.3);
+}
+
+.process-fill-line {
+  width: 0;
+  transition: width 8s ease-out;
+}
+
+.step-number-circle {
+  position: absolute;
+  top: 50%;
+  width: 70px;
+  height: 70px;
+  background: white;
+  border: 4px solid #F1F5F9;
+  border-radius: 50%;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  font-size: 24px;
+  font-weight: 900;
+  color: #94A3B8;
+  z-index: 40;
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.step-number-circle.active {
+  border-color: #EF4444; 
+  color: #EF4444;
+  scale: 1.15;
+  box-shadow: 0 10px 30px rgba(239, 68, 68, 0.3);
+}
+
+.step-number-circle.active-blue {
+  border-color: #3B82F6;
+  color: #3B82F6;
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+}
+
+/* New Vertical Stack Classes */
+.process-timeline-row {
+  position: relative;
+  height: 100px;
+  margin-bottom: 40px;
+}
+
+.process-grid-wrapper {
+  position: relative;
+  z-index: 10;
+}
+
+.reveal.visible .process-fill-line {
+  width: 100%;
+}
+
+.reveal.visible .process-step-item:nth-child(1) .step-icon {
+  animation: pulseRing 2s infinite, fadeInUp .5s ease-out forwards 0s;
+}
+
+.reveal.visible .process-step-item:nth-child(1) .step-content {
+  animation: fadeInUp .5s ease-out forwards .5s;
+}
+
+.reveal.visible .process-step-item:nth-child(2) .step-icon {
+  animation: pulseRing 2s infinite, fadeInUp .5s ease-out forwards 1s;
+}
+
+.reveal.visible .process-step-item:nth-child(2) .step-content {
+  animation: fadeInUp .5s ease-out forwards 1.5s;
+}
+
+.reveal.visible .process-step-item:nth-child(3) .step-icon {
+  animation: pulseRing 2s infinite, fadeInUp .5s ease-out forwards 2s;
+}
+
+.reveal.visible .process-step-item:nth-child(3) .step-content {
+  animation: fadeInUp .5s ease-out forwards 2.5s;
+}
+
+.reveal.visible .process-step-item:nth-child(4) .step-icon {
+  animation: pulseRing 2s infinite, fadeInUp .5s ease-out forwards 3s;
+}
+
+.reveal.visible .process-step-item:nth-child(4) .step-content {
+  animation: fadeInUp .5s ease-out forwards 3.5s;
+}
+
+#processModal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#processModal.open #modalContent {
+  transform: scale(1);
+}
+
+.process-step-item {
+  cursor: pointer;
+  transition: transform .3s ease;
+}
+
+.process-step-item:hover {
+  transform: translateY(-5px);
+}
+
+.step-table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.step-table th {
+  background: #f1f5f9;
+  padding: .75rem;
+  font-weight: 600;
+  color: #334155;
+  border-radius: 8px 8px 0 0;
+}
+
+.step-table td {
+  padding: .75rem;
+  border-bottom: 1px solid var(--slate-200);
+  color: var(--slate-600);
+}
+
+.step-table tr:last-child td {
+  border-bottom: none;
+}
+
+.step-list {
+  list-style: none;
+  padding: 0;
+}
+
+.step-list li {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--slate-600);
+  margin-bottom: .5rem;
+}
+
+.step-list li i {
+  color: var(--blue-primary);
+  flex-shrink: 0;
+}
+
+.guarantee-card {
+  flex: 1;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.1));
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  transition: flex .5s cubic-bezier(.25, .1, .25, 1), transform .3s ease, box-shadow .3s ease;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.guarantee-card:hover {
+  flex: 3;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.4));
+  border-color: rgba(37, 99, 235, 0.3);
+  box-shadow: 0 20px 50px rgba(37, 99, 235, 0.2);
+}
+
+.guarantee-card .hidden-content {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all .5s ease;
+}
+
+.guarantee-card:hover .hidden-content {
+  max-height: 200px;
+  opacity: 1;
+  margin-top: 1rem;
+}
+
+.guarantee-card h3 {
+  white-space: nowrap;
+}
+
+/* ========== STICKY REVEAL ========== */
+.sticky-reveal-section {
+  position: relative;
+  height: 400vh;
+  background: linear-gradient(180deg, #F8FAFC, #EFF6FF 50%, #F8FAFC);
+}
+.sticky-frame {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+.sticky-header { text-align: center; }
+.laptop-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+}
+.laptop-frame {
+  background: #1e293b;
+  border-radius: 14px 14px 0 0;
+  padding: 6px 6px 0;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.laptop-screen {
+  position: relative;
+  aspect-ratio: 16/10;
+  background: #0f172a;
+  border-radius: 6px 6px 0 0;
+  overflow: hidden;
+  transition: background 0.8s ease;
+}
+.laptop-screen.lit { background: #f1f5f9; }
+.laptop-chin {
+  height: 18px;
+  background: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.laptop-chin::after {
+  content: '';
+  width: 50px;
+  height: 4px;
+  background: #334155;
+  border-radius: 2px;
+}
+.laptop-stand {
+  width: 35%;
+  height: 8px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #475569, #334155);
+  border-radius: 0 0 3px 3px;
+}
+.laptop-foot {
+  width: 55%;
+  height: 3px;
+  margin: 0 auto;
+  background: #64748b;
+  border-radius: 0 0 6px 6px;
+}
+
+/* LMS Elements */
+.lms-el {
+  position: absolute;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+#lms-nav {
+  top: 0; left: 0; right: 0;
+  height: 9%;
+  background: linear-gradient(135deg, #1e40af, #2563eb);
+  display: flex;
+  align-items: center;
+  padding: 0 3%;
+  gap: 2%;
+  z-index: 10;
+}
+#lms-nav .nav-icon {
+  width: 5%;
+  aspect-ratio: 1;
+  background: rgba(255,255,255,0.2);
+  border-radius: 3px;
+}
+#lms-nav .nav-title {
+  color: #fff;
+  font-size: clamp(7px, 1.4vw, 13px);
+  font-weight: 700;
+}
+#lms-nav .nav-spacer { flex: 1; }
+#lms-nav .nav-dot {
+  width: 5px; height: 5px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 50%;
+}
+#lms-sidebar {
+  top: 9%; left: 0; bottom: 0;
+  width: 28%;
+  background: linear-gradient(180deg, #1e3a8a, #1d4ed8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4% 3%;
+  gap: 3%;
+  z-index: 5;
+}
+.tutor-photo {
+  width: 48%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.35);
+  overflow: hidden;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  flex-shrink: 0;
+}
+.tutor-photo img { width: 100%; height: 100%; object-fit: cover; }
+.tutor-name {
+  color: #fff;
+  font-size: clamp(6px, 1.1vw, 10px);
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.3;
+}
+.sidebar-btns { display: flex; gap: 4%; width: 88%; }
+.sidebar-btns span {
+  flex: 1;
+  padding: 3% 0;
+  border-radius: 4px;
+  font-size: clamp(4px, 0.7vw, 7px);
+  font-weight: 700;
+  text-align: center;
+}
+.btn-prev { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.5); }
+.btn-next { background: #22c55e; color: #fff; }
+.sidebar-progress { width: 88%; display: flex; align-items: center; gap: 4%; }
+.sidebar-progress .s-dot {
+  width: 7px; height: 7px;
+  background: #22c55e;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.sidebar-progress .s-track {
+  flex: 1; height: 3px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.sidebar-progress .s-fill {
+  width: 9%; height: 100%;
+  background: #22c55e;
+  border-radius: 4px;
+}
+.sidebar-progress .s-pct {
+  color: rgba(255,255,255,0.5);
+  font-size: clamp(4px, 0.6vw, 7px);
+}
+.module-list { width: 88%; }
+.module-header {
+  font-size: clamp(5px, 0.8vw, 8px);
+  color: #fff;
+  font-weight: 700;
+  padding: 3% 5%;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  margin-bottom: 2px;
+}
+.module-item {
+  font-size: clamp(4px, 0.65vw, 7px);
+  color: rgba(255,255,255,0.6);
+  padding: 2% 5% 2% 14%;
+  position: relative;
+}
+.module-item::before {
+  content: '';
+  position: absolute;
+  left: 6%; top: 50%;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: #3b82f6;
+  transform: translateY(-50%);
+}
+#lms-video {
+  top: 9%; left: 28%; right: 0;
+  height: 58%;
+  background: linear-gradient(135deg, #0f172a, #1e293b 50%, #0f172a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+.play-circle {
+  width: 14%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  border: 2px solid rgba(255,255,255,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.play-circle i {
+  color: rgba(255,255,255,0.85);
+  font-size: clamp(8px, 1.8vw, 18px);
+  margin-left: 2px;
+}
+#lms-controls {
+  top: 67%; left: 28%; right: 0;
+  height: 7%;
+  background: #1e293b;
+  display: flex;
+  align-items: center;
+  padding: 0 2.5%;
+  gap: 2%;
+  z-index: 5;
+}
+#lms-controls i {
+  color: rgba(255,255,255,0.6);
+  font-size: clamp(5px, 0.9vw, 9px);
+}
+.ctrl-scrubber {
+  flex: 1; height: 3px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 4px;
+  position: relative;
+}
+.ctrl-scrubber .played {
+  width: 48%; height: 100%;
+  background: #3b82f6;
+  border-radius: 4px;
+}
+.ctrl-scrubber .knob {
+  position: absolute;
+  top: 50%; left: 48%;
+  width: 7px; height: 7px;
+  background: #3b82f6;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 6px rgba(59,130,246,0.5);
+}
+.ctrl-time {
+  color: rgba(255,255,255,0.45);
+  font-size: clamp(4px, 0.65vw, 7px);
+  white-space: nowrap;
+}
+#lms-desc {
+  top: 74%; left: 28%; right: 0; bottom: 0;
+  background: #fff;
+  padding: 3%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.desc-title {
+  font-size: clamp(7px, 1.1vw, 11px);
+  font-weight: 700;
+  color: #1e293b;
+}
+.desc-text {
+  font-size: clamp(5px, 0.75vw, 8px);
+  color: #64748b;
+  line-height: 1.4;
+}
+.desc-tags { display: flex; gap: 3px; flex-wrap: wrap; }
+.desc-tags span {
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: clamp(4px, 0.55vw, 6px);
+  font-weight: 600;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+/* Sub-element control */
+.lms-sub-el { opacity: 0; will-change: transform, opacity; }
+
+#actualVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+  z-index: 6;
+}
+.video-overlay.hidden { opacity: 0; pointer-events: none; }
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 3vh;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--slate-400);
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  transition: opacity 0.5s ease;
+}
+.scroll-indicator i { animation: scrollBounce 2s ease-in-out infinite; }
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+.stage-label {
+  position: absolute;
+  bottom: 8vh;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.4rem 1.2rem;
+  border-radius: 9999px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(226,232,240,0.6);
+  color: var(--slate-800);
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: all 0.4s ease;
+  white-space: nowrap;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+.stage-label.visible { opacity: 1; }
+.burst-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+  /* Ironclad navigation styling for Systeme.io compatibility */
+  #belmans-header, 
+  #belmans-header * {
+      font-family: Arial, sans-serif !important;
+  }
+
+  #belmans-header {
+      background-color: #ffffff !important;
+      background: #ffffff !important;
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      width: 100% !important;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  .belmans-navbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      background-color: transparent !important;
+      padding: 0;
+      gap: 5px; 
+  }
+  
+  .belmans-nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+  }
+  
+  .belmans-navbar-link {
+      color: #00a6dd !important;
+      text-decoration: none !important;
+      padding: 8px 12px !important;
+      font-size: 14px !important;
+      font-weight: 700 !important;
+      transition: all 0.3s ease;
+      white-space: nowrap !important;
+  }
+  
+  .belmans-navbar-link:hover {
+      color: #007baa !important;
+      transform: translateY(-1px);
+  }
+  
+  /* Dropdown content namespaced */
+  .belmans-dropdown-content {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    background-color: #ffffff !important;
+    min-width: 320px;
+    box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.12);
+    z-index: 1000;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 15px;
+    transform: translateX(-50%) scale(0.9) translateY(10px);
+    transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s ease, visibility 0.3s;
+    transform-origin: top center;
+    pointer-events: none;
+    border-radius: 12px;
+    top: 35px;
+    left: 50%;
+    justify-items: center;
+    align-items: start;
+}
+
+  .belmans-nav-item:hover .belmans-dropdown-content {
+      visibility: visible !important;
+      opacity: 1 !important;
+      transform: translateX(-50%) scale(1) translateY(0) !important;
+      pointer-events: auto !important;
+  }
+  
+  .belmans-option {
+      text-align: center;
+      padding: 15px 5px;
+      border: 1px solid #f1f5f9;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 110px; 
+      width: 100px;
+      transition: all 0.3s ease;
+      background: white !important;
+  }
+  
+  .belmans-option:hover {
+      box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.08);
+      border-color: #00a6dd !important;
+      transform: translateY(-2px);
+  }
+  
+  .belmans-option a {
+      color: #334155 !important;
+      text-decoration: none !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 10px !important;
+      line-height: 1.2;
+      padding: 0 !important;
+      font-weight: 600 !important;
+  }
+  
+  .belmans-dropdown-content img {
+      width: 50px !important;
+      height: 50px !important;
+      object-fit: contain !important;
+      margin: 0 auto 8px auto !important;
+      transition: transform 0.3s ease;
+  }
+  
+  .belmans-option:hover img {
+      transform: scale(1.1);
+  }
+  
+  /* Active link underline styling */
+.active-link {
+    position: relative;
+}
+
+.active-link::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 12px;
+    right: 12px;
+    height: 3px;
+    background-color: #00a6dd !important;
+    border-radius: 2px;
+}
+
+.hero-section-thing {
+  padding: 2.5rem;
+}
+
+@media (max-width: 768px) {
+  .hero-section-thing {
+    padding: 0rem;
+  }
+}
+/* Belmans Custom Modal Fix for Systeme.io */
+#belmansModal {
+  display: none !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 9999999 !important;
+  background-color: #0f172a !important; /* Solid Dark Blue-Black to hide all background glitches */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+#belmansModal.belmans-active {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+#belmansModal.belmans-visible {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']}}}}</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+</head>
+<body class="antialiased">
+
+<!-- ========== HEADER ========== -->
+<header id="belmans-header" class="fixed top-0 left-0 right-0 z-[100] transition-all duration-300" style="
+    height: auto;
+">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-20 md:h-24 transition-all duration-300" id="header-inner">
+      <!-- Logo -->
+      <div class="flex-shrink-0 flex items-center">
+        <a href="https://www.belmans4kids.com/b_to_b_homepage" class="flex items-center group">
+          <img class="h-10 w-auto sm:h-12 transition-transform duration-300 group-hover:scale-105" src="https://d1yei2z3i6k35z.cloudfront.net/2599202/6786104c9949f_OnlyLogoTextandTaglineWhiteBG.png" alt="Belmans4Kids">
+        </a>
+      </div>
+
+      <!-- Main Navigation -->
+      <nav class="hidden lg:flex flex-1 justify-end items-center ml-8">
+        <div class="belmans-navbar">
+            <div class="belmans-nav-item">
+                <a href="https://www.belmans4kids.com/b_to_b_homepage" class="belmans-navbar-link">Home</a>
+            </div>
+
+            <div class="belmans-nav-item">
+                <a href="https://www.belmans4kids.com/b_to_b_website_development" class="belmans-navbar-link">Website Development</a>
+                <div class="belmans-dropdown-content">
+                    <div class="belmans-option">
+                        <a href="https://www.belmans4kids.com/b_to_b_website_development#DomainRegis">
+                            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/671e02296114f_DomainRegistration.png" alt="Domain">
+                            Domain Registration
+                        </a>
+                    </div>
+                    <div class="belmans-option">
+                        <a href="https://www.belmans4kids.com/b_to_b_website_development#WebHost">
+                            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/671e023e9ce76_WebHosting.png" alt="Hosting">
+                            Website Hosting
+                        </a>
+                    </div>
+                    <div class="belmans-option">
+                        <a href="https://www.belmans4kids.com/b_to_b_website_development#WebDesign">
+                            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/671e02357c04d_WebsiteDesignorReDesign.png" alt="Design">
+                            Website Design/ReDesign
+                        </a>
+                    </div>
+                    <div class="belmans-option">
+                        <a href="https://www.belmans4kids.com/b_to_b_website_development#WebDev">
+                            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/671e02301c464_WebDevelopment.png" alt="Development">
+                            Website Development
+                        </a>
+                    </div>
+                    <div class="belmans-option">
+                        <a href="https://www.belmans4kids.com/b_to_b_website_development#WebMainten">
+                            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/671e023a0d790_WebMaintenance.png" alt="Maintenance">
+                            Website Maintenance
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="belmans-nav-item">
+                <a href="https://www.belmans4kids.com/b_to_b_3d_billboards" class="belmans-navbar-link">3D Billboard</a>
+                <div class="belmans-dropdown-content">
+                    <div class="belmans-option">
+                        <a href="https://www.belmans4kids.com/b_to_b_3d_billboards#modelling">
+                            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/671e2b9c32a95_3d-modeling.png" alt="Modeling">
+                            3D Modelling
+                        </a>
+                    </div>
+                    <div class="belmans-option">
+                        <a href="https://www.belmans4kids.com/b_to_b_3d_billboards#anamorphic">
+                            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/671e415b5ab5d_3danamorphic.png" alt="Anamorphic">
+                            3D Anamorphic
+                        </a>
+                    </div>
+                    <div class="belmans-option">
+                        <a href="https://www.belmans4kids.com/b_to_b_3d_billboards#animation">
+                            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/671e2c49b8871_3d-animation.png" alt="Animation">
+                            3D Animation
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="belmans-nav-item">
+                <a href="https://www.belmans4kids.com/b_to_b_lms" class="belmans-navbar-link">LMS Service</a>
+                <div class="belmans-dropdown-content">
+                    <div class="belmans-option">
+                        <a href="https://www.belmans4kids.com/b_to_b_lms#setup">
+                            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/671e2b44535f3_LMSSetup.png" alt="Setup">
+                            LMS Setup
+                        </a>
+                    </div>
+                    <div class="belmans-option">
+                        <a href="https://www.belmans4kids.com/b_to_b_lms#mainten">
+                            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/671e2b4c9bbe0_LMSManagment.png" alt="Maintenance">
+                            LMS Maintenance
+                        </a>
+                    </div>
+                    <div class="belmans-option">
+                        <a href="https://www.belmans4kids.com/b_to_b_lms#editing">
+                            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/671e2b5865cec_VideoEditing.png" alt="Editing">
+                            Video Editing
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="belmans-nav-item">
+                <a href="https://www.belmans4kids.com/b_to_b_packaging_design" class="belmans-navbar-link">Branding/Package Design</a>
+                <div class="belmans-dropdown-content">
+                    <div class="belmans-option">
+                        <a href="https://www.belmans4kids.com/b_to_b_packaging_design#print">
+                            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/671e269e52d2b_PrintorBranding.png" alt="Print">
+                            Print/Branding
+                        </a>
+                    </div>
+                    <div class="belmans-option">
+                        <a href="https://www.belmans4kids.com/b_to_b_packaging_design#packaging">
+                            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/671e26976c1fb_PackagingDesign.png" alt="Packaging">
+                            Packaging/Dieline
+                        </a>
+                    </div>
+                    <div class="belmans-option">
+                        <a href="https://www.belmans4kids.com/b_to_b_packaging_design#social">
+                            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/671e26a2eb914_SocialMedia.png" alt="Social">
+                            Social Media
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="belmans-nav-item">
+                <a href="https://www.belmans4kids.com/calender_appointment" class="belmans-navbar-link">Contact Us</a>
+            </div>
+        </div>
+      </nav>
+
+      <!-- Mobile menu button -->
+      <div class="lg:hidden flex items-center">
+        <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2.5 rounded-xl text-slate-500 hover:text-blue-600 hover:bg-blue-50 focus:outline-none transition-all border border-slate-200">
+          <span class="sr-only">Open main menu</span>
+          <svg id="menu-icon" class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16m-7 6h7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="lg:hidden hidden overflow-hidden transition-all duration-300 max-h-0 bg-white border-t border-slate-100 shadow-xl">
+    <div class="px-4 pt-2 pb-8 space-y-1">
+      <a href="https://www.belmans4kids.com/b_to_b_homepage" class="block px-4 py-4 rounded-xl text-base font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-all">Home</a>
+      <a href="https://www.belmans4kids.com/b_to_b_website_development" class="block px-4 py-4 rounded-xl text-base font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-all">Website Development</a>
+      <a href="https://www.belmans4kids.com/b_to_b_3d_billboards" class="block px-4 py-4 rounded-xl text-base font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-all">3D Billboard</a>
+      <a href="https://www.belmans4kids.com/b_to_b_lms" class="block px-4 py-4 rounded-xl text-base font-bold text-blue-600 bg-blue-50 transition-all">LMS Service</a>
+      <a href="https://www.belmans4kids.com/b_to_b_packaging_design" class="block px-4 py-4 rounded-xl text-base font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-all">Branding/Package Design</a>
+      <div class="pt-6 border-t border-slate-100 px-4">
+        <a href="https://www.belmans4kids.com/calender_appointment" class="block text-center cta-btn !w-full !py-4 shadow-lg shadow-blue-200">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero-section">
+  <!-- 15 Background Slides -->
+  <!-- Hero Slides Container -->
+  <div id="hero-slides-container"></div>
+
+  <div class="relative z-10 min-h-screen pt-24 pb-12 flex items-center justify-center px-4">
+    <div class="hero-card max-w-5xl w-full">
+      <div class="text-center mb-8">
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 leading-tight flex items-center justify-center min-h-[3rem] md:h-[1.2em]">
+          <span class="flip-container inline-block relative py-1">
+            <span id="flip-text" class="inline-block">Start Your Own Business from Home</span>
+          </span>
+        </h1>
+        <p id="hero-subtitle" class="text-slate-500 text-sm mt-2">Transform lives from your home with your unique expertise</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 hero-section-thing">
+        <!-- Left: Category Tabs (Dynamic) -->
+        <div class="lg:col-span-4 biz-tab-list order-2 lg:order-1" id="hero-tabs-list"></div>
+
+        <!-- Right: Business Panels (Dynamic) -->
+        <div class="lg:col-span-8 order-1 lg:order-2 hero-content-panels" id="hero-panels-container"></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-progress"><div class="hero-progress-bar"></div></div>
+</section>
+
+<!-- ========== DIGITAL TRANSFORMATION REVEAL ========== -->
+<section id="stickyReveal" class="sticky-reveal-section">
+  <div class="sticky-frame">
+    <div class="sticky-header">
+      <span class="section-badge"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Experience</span>
+      <h2 class="section-title mt-4">See Your LMS <span class="gradient-text">Come to Life</span></h2>
+      <p class="text-slate-500 mt-3 max-w-xl mx-auto text-sm">Watch your custom learning platform take shape as you scroll</p>
+    </div>
+
+    <div class="laptop-wrapper">
+      <div class="laptop-frame">
+        <div class="laptop-screen" id="laptopScreen">
+          <div class="burst-container" id="burstContainer"></div>
+
+          <!-- Nav Bar -->
+          <div class="lms-el" id="lms-nav">
+            <span class="nav-title">Lesson 1: Introduction to Yoga</span>
+            <span class="nav-spacer"></span>
+            <span class="nav-dot"></span>
+            <span class="nav-dot"></span>
+            <span class="nav-dot"></span>
+          </div>
+
+          <!-- Left Sidebar -->
+          <div class="lms-el" id="lms-sidebar">
+            <div id="lms-tutor" class="lms-sub-el" style="display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%;">
+              <div class="tutor-photo" style="margin: 0 auto 10px auto;">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&q=80" alt="Tutor">
+              </div>
+              <span class="tutor-name" style="font-size: 14px; font-weight: 700;">Tutor - Sumara Kamath</span>
+            </div>
+            
+            <div id="lms-actions" class="lms-sub-el" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:3%">
+              <div class="sidebar-btns">
+                <span class="btn-prev">Previous</span>
+                <span class="btn-next">Next</span>
+              </div>
+              <div class="sidebar-progress">
+                <span class="s-dot"></span>
+                <div class="s-track"><div class="s-fill"></div></div>
+                <span class="s-pct">9%</span>
+              </div>
+            </div>
+
+            <div id="lms-modules" class="lms-sub-el" style="width:100%;">
+              <div class="module-list">
+                <div class="module-header" style="font-size: 10px; font-weight: 700;">▸ Week 1: Introduction to Yoga</div>
+                <div class="module-item" style="opacity:0; font-size: 9px;" id="mod-1">Day 1: History of Yoga</div>
+                <div class="module-item" style="opacity:0; font-size: 9px;" id="mod-2">Day 2: Basic Asanas</div>
+                <div class="module-item" style="opacity:0; font-size: 9px;" id="mod-3">Day 3: Breathwork Intro</div>
+                <div class="module-item" style="opacity:0; font-size: 9px;" id="mod-4">Day 4: Core Balance</div>
+                <div class="module-item" style="opacity:0; font-size: 9px;" id="mod-5">Day 5: Standing Poses</div>
+                <div class="module-item" style="opacity:0; font-size: 9px;" id="mod-6">Day 6: Focus & Mind</div>
+                <div class="module-item" style="opacity:0; font-size: 9px;" id="mod-7">Day 7: Sun Salutations</div>
+                <div class="module-item" style="opacity:0; font-size: 9px;" id="mod-8">Day 8: Flexibility Tips</div>
+                <div class="module-item" style="opacity:0; font-size: 9px;" id="mod-9">Day 9: Intermediate Flow</div>
+                <div class="module-item" style="opacity:0; font-size: 9px;" id="mod-10">Day 10: Meditation Guide</div>
+                <div class="module-item" style="opacity:0; font-size: 9px;" id="mod-11">Day 11: Muscle Recovery</div>
+                <div class="module-item" style="opacity:0; font-size: 9px;" id="mod-12">Day 12: Advanced Vinyasa</div>
+                <div class="module-item" style="opacity:0; font-size: 9px;" id="mod-13">Final Quiz: Theory</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video Player -->
+          <div class="lms-el" id="lms-video">
+            <video id="actualVideo" src="https://player.vimeo.com/external/494250014.sd.mp4?s=330c6e00b87c71120fe1e3e7f4c7d0d627b031c1&profile_id=165&oauth2_token_id=57447761" preload="auto" playsinline></video>
+            <div class="video-overlay" id="videoPlayOverlay">
+              <div class="play-circle">
+                <i class="fa-solid fa-play"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video Controls -->
+          <div class="lms-el" id="lms-controls">
+            <i class="fa-solid fa-play"></i>
+            <i class="fa-solid fa-forward-step"></i>
+            <i class="fa-solid fa-volume-high"></i>
+            <div class="ctrl-scrubber">
+              <div class="played"></div>
+              <div class="knob"></div>
+            </div>
+            <span class="ctrl-time">15:46 / 30:29</span>
+          </div>
+
+          <!-- Description Area -->
+          <div class="lms-el" id="lms-desc">
+            <span class="desc-title" id="typewriterTarget" style="font-size: 14px; display: block; margin-bottom: 3px;"></span>
+            <span class="desc-text" id="descContent" style="display: block; min-height: 4em; font-size: 12px; line-height: 1.6;"></span>
+            <div class="desc-tags" style="margin-top: 15px;">
+              <span style="font-size: 12px; padding: 4px 10px;">Beginner Friendly</span>
+              <span style="font-size: 12px; padding: 4px 10px;">Masterclass</span>
+              <span style="font-size: 12px; padding: 4px 10px;">Certification</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="laptop-chin"></div>
+      <div class="laptop-stand"></div>
+      <div class="laptop-foot"></div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator">
+      Scroll to explore
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+
+    <!-- Stage Label -->
+    <div class="stage-label" id="stageLabel"></div>
+  </div>
+</section>
+
+<!-- ========== SUITABLE FOR ========== -->
+<section id="suitable" class="py-12 lg:py-16 px-4">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-10 reveal">
+      <span class="section-badge">🎯 Who It's For</span>
+      <h2 class="section-title mt-4">Suitable For</h2>
+      <p class="text-slate-500 mt-3 max-w-xl mx-auto">Start your own business from home — Transform lives of people worldwide</p>
+    </div>
+    <div class="suitable-grid">
+      <!-- Individual -->
+      <div class="suitable-img-card reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80" alt="Individual Professional">
+        <div class="card-overlay"></div>
+        <div class="card-icon-badge">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        </div>
+        <div class="card-bottom-content">
+          <h3>Individual</h3>
+          <p>Establish your authority with a professional platform that showcases your expertise, builds trust, and allows clients to seamlessly access your premium online courses.</p>
+          <div class="card-tags">
+            <span class="info-trigger" data-info-key="doctors">Doctors</span>
+            <span class="info-trigger" data-info-key="real-estate-agents">Real Estate Agents</span>
+            <span class="info-trigger" data-info-key="insurance-advisors">Insurance Advisors</span>
+            <span class="info-trigger" data-info-key="cas">Chartered Accountants</span>
+            <span class="info-trigger" data-info-key="it-banking">IT / Banking</span>
+            <span class="info-trigger" data-info-key="consultants">Consultants</span>
+          </div>
+        </div>
+      </div>
+      <!-- Startups -->
+      <div class="suitable-img-card reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=80" alt="Startup Team">
+        <div class="card-overlay"></div>
+        <div class="card-icon-badge">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <div class="card-bottom-content">
+          <h3>Startups</h3>
+          <p>Accelerate your growth with scalable, high-performance digital solutions designed to attract early adopters, engage users, and optimize your overall operational efficiency.</p>
+          <div class="card-tags">
+            <span class="info-trigger" data-info-key="tech-startups">Tech Startups</span>
+            <span class="info-trigger" data-info-key="fintech">Fintech</span>
+            <span class="info-trigger" data-info-key="wellness">Health & Wellness</span>
+            <span class="info-trigger" data-info-key="ecommerce">E-commerce</span>
+            <span class="info-trigger" data-info-key="edtech">EdTech</span>
+            <span class="info-trigger" data-info-key="real-estate">Real Estate</span>
+            <span class="info-trigger" data-info-key="food-delivery">Food Delivery</span>
+          </div>
+        </div>
+      </div>
+      <!-- Small Businesses -->
+      <div class="suitable-img-card reveal reveal-delay-3">
+        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600&q=80" alt="Small Business">
+        <div class="card-overlay"></div>
+        <div class="card-icon-badge">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+        </div>
+        <div class="card-bottom-content">
+          <h3>Small Businesses</h3>
+          <p>Transform your local business into a digital powerhouse with user-friendly, high-converting platforms that drive customer loyalty and streamline day-to-day operations.</p>
+          <div class="card-tags">
+            <span class="info-trigger" data-info-key="real-estate-builders">Real Estate Builders</span>
+            <span class="info-trigger" data-info-key="co-op-societies">Co-Op Societies</span>
+            <span class="info-trigger" data-info-key="law-firms">Law Firms</span>
+            <span class="info-trigger" data-info-key="pharmacies">Pharmacies</span>
+            <span class="info-trigger" data-info-key="hotels">Hotels</span>
+            <span class="info-trigger" data-info-key="accounting-firms">Accounting Firms</span>
+            <span class="info-trigger" data-info-key="dance-academies">Dance Academies</span>
+          </div>
+        </div>
+      </div>
+      <!-- Corporates -->
+      <div class="suitable-img-card reveal reveal-delay-4">
+        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80" alt="Corporate Building">
+        <div class="card-overlay"></div>
+        <div class="card-icon-badge">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </div>
+        <div class="card-bottom-content">
+          <h3>Corporates</h3>
+          <p>Enhance your corporate identity with enterprise-grade platforms featuring robust security, seamless integrations, and scalable architectures designed for sustainable revenue growth.</p>
+          <div class="card-tags">
+            <span class="info-trigger" data-info-key="small-banks">Small Banks</span>
+            <span class="info-trigger" data-info-key="schools">Schools</span>
+            <span class="info-trigger" data-info-key="hospitals">Hospitals</span>
+            <span class="info-trigger" data-info-key="training-centers">Training Centers</span>
+            <span class="info-trigger" data-info-key="law-firms">Law Firms</span>
+            <span class="info-trigger" data-info-key="real-estate-agencies">Real Estate Agencies</span>
+            <span class="info-trigger" data-info-key="consulting-firms">Consulting Firms</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ========== OUR OFFERINGS ========== -->
+<section id="offerings" class="py-12 lg:py-16 px-4 overflow-hidden">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <span class="section-badge"><i class="fa-solid fa-box-open mr-2"></i> Premium Services</span>
+      <h2 class="section-title mt-4">Our Offerings</h2>
+      <p class="text-slate-500 mt-3 max-w-xl mx-auto">Comprehensive solutions to build, manage, and scale your online academy</p>
+    </div>
+
+    <div class="offerings-container reveal">
+      <!-- Tabs -->
+      <div class="offering-tabs-wrapper">
+        <button class="offer-tab-btn active" data-target="off-setup" data-theme="blue">LMS Setup</button>
+        <button class="offer-tab-btn" data-target="off-maintain" data-theme="purple">LMS Maintenance</button>
+        <button class="offer-tab-btn" data-target="off-video" data-theme="pink">Video Editing</button>
+      </div>
+
+      <!-- LMS Setup Content (3-Column Layout) -->
+      <div id="off-setup" class="offering-content active" data-theme="blue">
+        <!-- Left Features -->
+        <div class="offering-feature-col">
+          <div class="feature-card">
+            <h3>Create Course Modules</h3>
+            <p>Design structured learning paths with multimedia content, quizzes, and assessments tailored to your curriculum.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Navigation & UI</h3>
+            <p>Intuitive course menus, powerful search, and custom branding to ensure a seamless learner experience.</p>
+          </div>
+        </div>
+
+        <!-- Center Image Stage -->
+        <div class="offering-center-col">
+          <div class="offering-carousel" id="carousel-setup">
+            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/6731bf5b406f3_Firstimglmssetup.png" class="carousel-slide active" alt="Course Creation">
+            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/6731bf6268533_secondimglmssetup.png" class="carousel-slide" alt="Quiz Creation">
+            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/67320bea14394_Thirdimagelmssetup.png" class="carousel-slide" alt="Notifications & Emails">
+            <div class="carousel-overlay">
+              <span class="carousel-label">Course Creation</span>
+              <div class="carousel-dots">
+                <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Features -->
+        <div class="offering-feature-col">
+          <div class="feature-card">
+            <h3>Notification & Emails</h3>
+            <p>Automated reminders, announcements, and messaging features to keep learners engaged and informed.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Integrations</h3>
+            <p>Seamlessly connect with payment gateways, video tools, and custom APIs for a fully integrated ecosystem.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Maintenance Content (3-Column Layout) -->
+      <div id="off-maintain" class="offering-content" data-theme="purple">
+        <!-- Left Features -->
+        <div class="offering-feature-col">
+          <div class="feature-card">
+            <h3>System Monitoring</h3>
+            <p>24/7 uptime monitoring, performance optimization, and load testing to ensure stability.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Content Updates</h3>
+            <p>Regular content refreshes, quiz reviews, and multimedia optimization to keep courses relevant.</p>
+          </div>
+        </div>
+
+        <!-- Center Image Stage -->
+        <div class="offering-center-col">
+          <div class="offering-carousel" id="carousel-maintain">
+            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/67320d6175880_Firstimglmsmainten.png" class="carousel-slide active" alt="Student Progress">
+            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/673f55b697ed5_Vidsizereduced.png" class="carousel-slide" alt="Optimizing Videos">
+            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/673f56c01a613_ComunityEditing.png" class="carousel-slide" alt="Community Creation">
+            <div class="carousel-overlay">
+              <span class="carousel-label">Student Progress</span>
+              <div class="carousel-dots">
+                <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Features -->
+        <div class="offering-feature-col">
+          <div class="feature-card">
+            <h3>Analytics Reporting</h3>
+            <p>Deep insights into learner engagement, completion rates, and compliance metrics for data-driven decisions.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Community Management</h3>
+            <p>Foster engagement through forums, event planning, and recognizing user achievements.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Editing Content (3-Column Layout) -->
+      <div id="off-video" class="offering-content" data-theme="pink">
+        <!-- Left Features -->
+        <div class="offering-feature-col">
+          <div class="feature-card">
+            <h3>Professional Editing</h3>
+            <p>Precision cutting, seamless transitions, and pacing adjustments to create polished educational videos.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Audio Enhancement</h3>
+            <p>Crystal-clear audio with noise reduction, level balancing, and background music integration.</p>
+          </div>
+        </div>
+
+        <!-- Center Image Stage -->
+        <div class="offering-center-col">
+          <div class="offering-carousel" id="carousel-video">
+            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/67323ba02f677_Firstimgvideoediting.png" class="carousel-slide active" alt="Trimming Videos">
+            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/673cadaecb73f_Audiopediting.png" class="carousel-slide" alt="Audio Editing">
+            <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/673caf958ef5d_Colorcorrection.png" class="carousel-slide" alt="Color Correction">
+            <div class="carousel-overlay">
+              <span class="carousel-label">Trimming Videos</span>
+              <div class="carousel-dots">
+                <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Features -->
+        <div class="offering-feature-col">
+          <div class="feature-card">
+            <h3>Visual Enhancements</h3>
+            <p>Professional color grading, custom motion graphics, and text overlays to elevate visual quality.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Quality Assurance</h3>
+            <p>Rigorous final review for continuity, sync, and optimal export settings for all platforms.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== CUSTOM LMS SERVICES ========== -->
+<section id="services" class="py-12 lg:py-16 px-4 bg-gradient-to-b from-white to-[#F8FAFC]">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-10 reveal">
+      <span class="section-badge"><i class="fa-solid fa-bolt-lightning mr-2"></i> Custom Solutions</span>
+      <h2 class="section-title mt-4">Custom LMS <span class="gradient-text">Development Services</span></h2>
+      <p class="text-slate-500 mt-3 max-w-2xl mx-auto">Unleash the full potential of your LMS! Our Expert LMS developers design custom features tailored to your specific learning goals.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+      
+      <!-- Row 1 -->
+      <div class="glow-card md:col-span-2 bg-gradient-to-br from-white to-blue-50/30 p-8 rounded-2xl border border-slate-400/50 shadow-sm hover:shadow-lg transition-all duration-300 group">
+        <div class="flex flex-col md:flex-row items-center md:items-start gap-6 text-center md:text-left">
+          <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform text-blue-600">
+            <i class="fa-solid fa-laptop-code text-2xl"></i>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-blue-600 transition-colors">Custom LMS Development</h4>
+            <p class="text-slate-500 leading-relaxed">Tailor a unique LMS with user-friendly design and essential features.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glow-card md:col-span-1 bg-white p-8 rounded-2xl border border-slate-400/50 shadow-sm hover:shadow-lg transition-all duration-300 group flex flex-col items-center md:items-start text-center md:text-left">
+        <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center mb-4 text-indigo-500 group-hover:scale-110 transition-transform">
+          <i class="fa-solid fa-mobile-screen-button text-xl"></i>
+        </div>
+        <h4 class="text-lg font-bold text-slate-800 mb-2 group-hover:text-indigo-600 transition-colors">Mobile Learning</h4>
+        <p class="text-sm text-slate-500">Create responsive websites for on the go access to courses.</p>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="glow-card md:col-span-1 bg-white p-8 rounded-2xl border border-slate-400/50 shadow-sm hover:shadow-lg transition-all duration-300 group flex flex-col items-center md:items-start text-center md:text-left">
+        <div class="w-12 h-12 bg-pink-50 rounded-xl flex items-center justify-center mb-4 text-pink-500 group-hover:scale-110 transition-transform">
+          <i class="fa-solid fa-layer-group text-xl"></i>
+        </div>
+        <h4 class="text-lg font-bold text-slate-800 mb-2 group-hover:text-pink-600 transition-colors">Content Development</h4>
+        <p class="text-sm text-slate-500">Create engaging multimedia courses and assessments with experts.</p>
+      </div>
+
+      <div class="glow-card md:col-span-2 bg-gradient-to-br from-white to-purple-50/30 p-8 rounded-2xl border border-slate-400/50 shadow-sm hover:shadow-lg transition-all duration-300 group">
+        <div class="flex flex-col md:flex-row items-center md:items-start gap-6 text-center md:text-left">
+          <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform text-purple-600">
+            <i class="fa-solid fa-chart-line text-2xl"></i>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-purple-600 transition-colors">Analytics and Reporting</h4>
+            <p class="text-slate-500 leading-relaxed">Track learner progress and performance metrics for insights.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3 -->
+      <div class="glow-card md:col-span-2 bg-gradient-to-br from-white to-emerald-50/30 p-8 rounded-2xl border border-slate-400/50 shadow-sm hover:shadow-lg transition-all duration-300 group">
+        <div class="flex flex-col md:flex-row items-center md:items-start gap-6 text-center md:text-left">
+          <div class="w-14 h-14 bg-emerald-100 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform text-emerald-600">
+            <i class="fa-solid fa-comment-dots text-2xl"></i>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-emerald-600 transition-colors">Live Support</h4>
+            <p class="text-slate-500 leading-relaxed">Add chatbot features to boost learner engagement.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glow-card md:col-span-1 bg-white p-8 rounded-2xl border border-slate-400/50 shadow-sm hover:shadow-lg transition-all duration-300 group flex flex-col items-center md:items-start text-center md:text-left">
+        <div class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center mb-4 text-orange-500 group-hover:scale-110 transition-transform">
+          <i class="fa-solid fa-users text-xl"></i>
+        </div>
+        <h4 class="text-lg font-bold text-slate-800 mb-2 group-hover:text-orange-600 transition-colors">Social Learning Tools</h4>
+        <p class="text-sm text-slate-500">Integrate forums and chat features to promote collaboration.</p>
+      </div>
+
+    </div>
+    <!-- Removed WhatsApp Button area as requested -->
+  </div>
+</section>
+
+<!-- ========== OUR WORK (Featured Project) ========== -->
+<section id="work" class="py-12 lg:py-16 px-4 overflow-hidden relative">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-10 reveal">
+      <span class="section-badge"><i class="fa-solid fa-desktop mr-2"></i> Featured Project</span>
+      <h2 class="section-title mt-4">Our Work / <span class="gradient-text">Case Study</span></h2>
+      <p class="text-slate-500 mt-3 max-w-xl mx-auto">A comprehensive learning ecosystem designed for K-12 education, featuring gamified quizzes, live classes, and AI-driven progress tracking.</p>
+    </div>
+
+    <div class="relative max-w-5xl mx-auto reveal">
+      <!-- Browser Window Frame -->
+      <div class="bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 transform hover:scale-[1.01] transition-transform duration-500">
+        <!-- Browser Bar -->
+        <div class="bg-slate-100 border-b border-slate-200 px-4 py-3 flex items-center gap-4">
+          <div class="flex gap-2">
+            <div class="w-3 h-3 rounded-full bg-red-400"></div>
+            <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+            <div class="w-3 h-3 rounded-full bg-green-400"></div>
+          </div>
+          <div class="bg-white px-4 py-1.5 rounded-md text-xs text-slate-500 flex-1 text-center font-medium shadow-sm max-w-md mx-auto">belmans4kids.com</div>
+        </div>
+        <!-- Screen Content -->
+        <div class="relative aspect-video group">
+          <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/69d79dd7cb8471.82327669_belmans4kids.png" alt="Belmans for Kids Dashboard" class="w-full h-full object-cover object-top">
+          <!-- Overlay on hover -->
+          <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/10 transition-colors duration-300"></div>
+        </div>
+      </div>
+
+      <!-- Floating Feature Cards (Responsive positioning) -->
+      <!-- Card 1: Engagement (Top Right) -->
+      <div class="absolute -right-4 top-12 bg-white p-4 rounded-xl shadow-xl border border-slate-100 animate-float hidden lg:block">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600">
+            <i class="fa-solid fa-check text-xl"></i>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500 font-semibold uppercase">Engagement</div>
+            <div class="text-sm font-bold text-slate-800">High Active Users</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Recorded Classes (Bottom Left) -->
+      <div class="absolute -left-6 bottom-32 bg-white p-4 rounded-xl shadow-xl border border-slate-100 animate-float delay-1000 hidden lg:block">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600">
+            <i class="fa-solid fa-video text-xl"></i>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500 font-semibold uppercase">Learning</div>
+            <div class="text-sm font-bold text-slate-800">Recorded Classes</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Quiz Integration (Top Left) -->
+      <div class="absolute -left-8 top-16 bg-white p-4 rounded-xl shadow-xl border border-slate-100 animate-float delay-200 hidden lg:block">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600">
+            <i class="fa-solid fa-clipboard-question text-xl"></i>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500 font-semibold uppercase">Assessment</div>
+            <div class="text-sm font-bold text-slate-800">Quiz Integration</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Card 4: Exams (Bottom Right) -->
+      <div class="absolute -right-8 bottom-24 bg-white p-4 rounded-xl shadow-xl border border-slate-100 animate-float delay-700 hidden lg:block">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center text-red-600">
+            <i class="fa-solid fa-file-signature text-xl"></i>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500 font-semibold uppercase">Evaluation</div>
+            <div class="text-sm font-bold text-slate-800">Online Exams</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-16 reveal">
+      <a href="https://www.belmans4kids.com/" target="_blank" class="cta-btn cta-btn-outline inline-flex items-center gap-2">
+        Visit Live Site 
+        <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SETUP PROCESS FLOW (Animated Roadmap) ========== -->
+<section id="processSection" class="py-12 lg:py-16 px-4 bg-gradient-to-b from-[#F8FAFC] to-white overflow-hidden">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <span class="section-badge"><i class="fa-solid fa-rotate-right mr-2"></i> How It Works</span>
+      <h2 class="section-title mt-4">LMS Setup <span class="gradient-text">Process Flow</span></h2>
+      <p class="text-slate-500 mt-3 max-w-2xl mx-auto">From initial consultation to final implementation, we ensure a seamless journey.</p>
+    </div>
+
+    <!-- Desktop Path (Structural Overhaul - Flex Stack) -->
+    <div class="hidden lg:flex flex-col reveal mb-24 mt-16 px-10">
+      
+      <!-- Row 1: Timeline -->
+      <div class="process-timeline-row">
+        <div class="absolute top-1/2 left-[12.5%] w-[75%] h-2 bg-slate-100 -translate-y-1/2 rounded-full">
+          <div class="h-full bg-gradient-to-r from-red-500 via-blue-500 to-indigo-600 rounded-full process-fill-line"></div>
+          
+          <!-- Numbered Markers -->
+          <div class="step-number-circle" style="left: 0%;">1</div>
+          <div class="step-number-circle" style="left: 33.33%;">2</div>
+          <div class="step-number-circle" style="left: 66.66%;">3</div>
+          <div class="step-number-circle" style="left: 100%;">4</div>
+        </div>
+      </div>
+
+      <!-- Row 2: Cards Grid -->
+      <div class="grid grid-cols-4 gap-8">
+        <!-- Card 1 -->
+        <div class="process-step-item" data-step="discovery">
+          <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 text-center h-full flex flex-col items-center">
+            <div class="w-24 h-24 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-blue-100">
+              <i class="fa-solid fa-magnifying-glass-chart text-5xl text-blue-500"></i>
+            </div>
+            <h4 class="font-bold text-xl text-slate-800 mb-4">Discovery</h4>
+            <p class="text-slate-500 text-sm leading-relaxed">Reach out, and we'll discuss your needs. If it's a fit, we'll start.</p>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="process-step-item" data-step="development">
+          <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 text-center h-full flex flex-col items-center">
+            <div class="w-24 h-24 bg-indigo-50 rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-indigo-100">
+              <i class="fa-solid fa-laptop-code text-5xl text-indigo-500"></i>
+            </div>
+            <h4 class="font-bold text-xl text-slate-800 mb-4">Development</h4>
+            <p class="text-slate-500 text-sm leading-relaxed">We'll build the features to enhance your online course experience.</p>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="process-step-item" data-step="delivery">
+          <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 text-center h-full flex flex-col items-center">
+            <div class="w-24 h-24 bg-purple-50 rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-purple-100">
+              <i class="fa-solid fa-paper-plane text-5xl text-purple-500"></i>
+            </div>
+            <h4 class="font-bold text-xl text-slate-800 mb-4">Delivery</h4>
+            <p class="text-slate-500 text-sm leading-relaxed">Once confirmed, we'll go live with minimal downtime and run final tests!</p>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="process-step-item" data-step="maintenance">
+          <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 text-center h-full flex flex-col items-center">
+            <div class="w-24 h-24 bg-pink-50 rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-pink-100">
+              <i class="fa-solid fa-screwdriver-wrench text-5xl text-pink-500"></i>
+            </div>
+            <h4 class="font-bold text-xl text-slate-800 mb-4">Maintenance</h4>
+            <p class="text-slate-500 text-sm leading-relaxed">Ensure smooth site performance with monthly maintenance and support.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Mobile Path -->
+    <!-- Mobile Path -->
+    <div class="lg:hidden relative reveal">
+      <!-- Vertical Line -->
+      <div class="connecting-line-mobile"></div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
+        <!-- Mobile Step 1 -->
+        <div class="process-step-item" data-step="discovery">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm text-center relative pt-10">
+            <div class="step-circle absolute -top-4 left-1/2 -translate-x-1/2 w-10 h-10 bg-blue-500 text-white flex items-center justify-center rounded-full font-bold shadow-lg z-10">1</div>
+            <div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mx-auto mb-4">
+              <i class="fa-solid fa-magnifying-glass-chart text-xl text-blue-500"></i>
+            </div>
+            <h4 class="font-bold text-slate-800 mb-1">Discovery</h4>
+            <p class="text-xs text-slate-500">Reach out, and we'll discuss your needs. If it's a fit, we'll start.</p>
+          </div>
+        </div>
+        <!-- Mobile Step 2 -->
+        <div class="process-step-item" data-step="development">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm text-center relative pt-10">
+            <div class="step-circle absolute -top-4 left-1/2 -translate-x-1/2 w-10 h-10 bg-slate-200 text-slate-500 flex items-center justify-center rounded-full font-bold shadow-md z-10">2</div>
+            <div class="w-14 h-14 bg-indigo-50 rounded-xl flex items-center justify-center mx-auto mb-4">
+              <i class="fa-solid fa-laptop-code text-xl text-indigo-500"></i>
+            </div>
+            <h4 class="font-bold text-slate-800 mb-1">Development</h4>
+            <p class="text-xs text-slate-500">We'll build the features to enhance your online course experience.</p>
+          </div>
+        </div>
+        <!-- Mobile Step 3 -->
+        <div class="process-step-item" data-step="delivery">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm text-center relative pt-10">
+            <div class="step-circle absolute -top-4 left-1/2 -translate-x-1/2 w-10 h-10 bg-slate-200 text-slate-500 flex items-center justify-center rounded-full font-bold shadow-md z-10">3</div>
+            <div class="w-14 h-14 bg-purple-50 rounded-xl flex items-center justify-center mx-auto mb-4">
+              <i class="fa-solid fa-truck-ramp-box text-xl text-purple-500"></i>
+            </div>
+            <h4 class="font-bold text-slate-800 mb-1">Delivery</h4>
+            <p class="text-xs text-slate-500">Once confirmed, we'll go live with minimal downtime and run final tests!</p>
+          </div>
+        </div>
+        <!-- Mobile Step 4 -->
+        <div class="process-step-item" data-step="maintenance">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm text-center relative pt-10">
+            <div class="step-circle absolute -top-4 left-1/2 -translate-x-1/2 w-10 h-10 bg-slate-200 text-slate-500 flex items-center justify-center rounded-full font-bold shadow-md z-10">4</div>
+            <div class="w-14 h-14 bg-pink-50 rounded-xl flex items-center justify-center mx-auto mb-4">
+              <i class="fa-solid fa-screwdriver-wrench text-xl text-pink-500"></i>
+            </div>
+            <h4 class="font-bold text-slate-800 mb-1">Maintenance</h4>
+            <p class="text-xs text-slate-500">Ensure smooth site performance with monthly maintenance and support.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GUARANTEES ========== -->
+<section id="guarantees" class="py-12 lg:py-16 px-4 relative overflow-hidden">
+  <div class="max-w-7xl mx-auto relative px-4 md:px-8">
+    <!-- Satisfaction Badge (Top Right) -->
+    <div class="absolute top-0 right-0 sm:top-2 sm:right-2 md:top-4 md:right-4 lg:right-6 w-20 sm:w-24 md:w-28 lg:w-32 z-20 pointer-events-none drop-shadow-xl">
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/6710f771e6121_satisfaction-guaranteed-label-icon-symbol-golden-red-white-design-transparent-background-free-png.png" alt="Satisfaction Guaranteed" class="w-full h-auto drop-shadow-[0_0_15px_rgba(250,204,21,0.6)]">
+    </div>
+    
+    <div class="text-center mb-10 reveal relative z-10">
+      <span class="section-badge"><i class="fa-solid fa-shield-halved mr-2"></i> Trust</span>
+      <h2 class="section-title mt-4">Our Guarantees</h2>
+      <p class="text-slate-500 mt-3 max-w-xl mx-auto">Be rest assured that your core needs will be fulfilled</p>
+    </div>
+    <div class="flex flex-col md:flex-row gap-4 mb-12 reveal relative z-10 min-h-[280px]">
+      
+      <!-- Guarantee 1 -->
+      <div class="guarantee-card group p-6 rounded-2xl relative overflow-hidden bg-white/40 backdrop-blur-xl border border-white/50 text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-blue-100 to-white rounded-2xl shadow-inner flex items-center justify-center relative z-10 group-hover:scale-110 transition-transform duration-500">
+          <i class="fa-solid fa-lock text-3xl text-blue-600"></i>
+        </div>
+        <h3 class="text-lg font-bold text-slate-800 mb-2 relative z-10">Secure &amp; Reliable</h3>
+        <div class="hidden-content relative z-10">
+          <p class="text-slate-600 text-sm">Enterprise-grade security protocols ensuring your data and users remain completely safe.</p>
+        </div>
+      </div>
+ 
+      <!-- Guarantee 2 -->
+      <div class="guarantee-card group p-6 rounded-2xl relative overflow-hidden bg-white/40 backdrop-blur-xl border border-white/50 text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
+        <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-pink-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-indigo-100 to-white rounded-2xl shadow-inner flex items-center justify-center relative z-10 group-hover:scale-110 transition-transform duration-500">
+          <i class="fa-solid fa-headset text-3xl text-indigo-600"></i>
+        </div>
+        <h3 class="text-lg font-bold text-slate-800 mb-2 relative z-10">Personalized Learning Support</h3>
+        <div class="hidden-content relative z-10">
+          <p class="text-slate-600 text-sm">Dedicated account managers ready to assist you anytime via chat or email.</p>
+        </div>
+      </div>
+ 
+      <!-- Guarantee 3 -->
+      <div class="guarantee-card group p-6 rounded-2xl relative overflow-hidden bg-white/40 backdrop-blur-xl border border-white/50 text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
+        <div class="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-purple-100 to-white rounded-2xl shadow-inner flex items-center justify-center relative z-10 group-hover:scale-110 transition-transform duration-500">
+          <i class="fa-solid fa-circle-check text-3xl text-purple-600"></i>
+        </div>
+        <h3 class="text-lg font-bold text-slate-800 mb-2 relative z-10">Total Satisfaction</h3>
+        <div class="hidden-content relative z-10">
+          <p class="text-slate-600 text-sm">We don't stop until you love the result. Your vision is our commitment.</p>
+        </div>
+      </div>
+ 
+    </div>
+
+    <!-- WHY US -->
+    <div class="text-center mb-10 reveal">
+      <span class="section-badge"><i class="fa-solid fa-trophy mr-2"></i> Why Choose Us</span>
+      <h2 class="section-title mt-4">Why Us as Your <span class="gradient-text">LMS Setup Agency</span></h2>
+    </div>
+    <div class="relative py-10">
+      <!-- Background Particles -->
+      <div class="particles-container" id="statParticles"></div>
+      
+      <div class="stats-grid reveal relative z-10">
+        <!-- Stat 1 -->
+        <div class="stat-card">
+          <div class="stat-icon-box">
+            <i class="fa-solid fa-award text-2xl text-blue-500"></i>
+          </div>
+          <h4 class="font-bold text-slate-800 mb-2 text-center mt-4">Proven Track Record</h4>
+          <p class="text-sm text-slate-500 text-center">With successful LMS implementations, we offer fast, efficient, and reliable services.</p>
+        </div>
+
+        <!-- Stat 2 -->
+        <div class="stat-card">
+          <div class="stat-icon-box">
+            <i class="fa-solid fa-tags text-2xl text-blue-500"></i>
+          </div>
+          <h4 class="font-bold text-slate-800 mb-2 text-center mt-4">Affordable Solutions</h4>
+          <p class="text-sm text-slate-500 text-center">High-quality LMS development at competitive rates, delivering great value.</p>
+        </div>
+
+        <!-- Stat 3 -->
+        <div class="stat-card">
+          <div class="stat-icon-box">
+            <i class="fa-solid fa-screwdriver-wrench text-2xl text-blue-500"></i>
+          </div>
+          <h4 class="font-bold text-slate-800 mb-2 text-center mt-4">Maintenance Support</h4>
+          <p class="text-sm text-slate-500 text-center">Post-launch support ensuring smooth operation. We're always available to optimize.</p>
+        </div>
+
+        <!-- Stat 4 -->
+        <div class="stat-card">
+          <div class="stat-icon-box">
+            <i class="fa-solid fa-medal text-2xl text-blue-500"></i>
+          </div>
+          <h4 class="font-bold text-slate-800 mb-2 text-center mt-4">Quality Guarantee</h4>
+          <p class="text-sm text-slate-500 text-center">India-based, agency experienced, in-house, full-time degreed designers. No outsourcing!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ========== FAQ ========== -->
+<section id="faq" class="py-12 lg:py-16 px-4 bg-gradient-to-b from-white to-[#F8FAFC]">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-10 reveal">
+      <span class="section-badge">❓ Questions</span>
+      <h2 class="section-title mt-4">Frequently Asked <span class="gradient-text">Questions</span></h2>
+    </div>
+    <div class="reveal">
+      <div class="faq-item py-6">
+        <button class="faq-toggle w-full flex items-center justify-between text-left">
+          <span class="font-semibold text-slate-800 pr-4">What is an LMS (Learning Management System)?</span>
+          <i class="fa-solid fa-chevron-down faq-chevron text-slate-400 transition-transform duration-300"></i>
+        </button>
+        <div class="faq-answer"><div><p class="text-slate-500 pt-3 text-sm">An LMS is a platform that allows users to access, manage, and track online courses, training programs, and educational content.</p></div></div>
+      </div>
+      <div class="faq-item py-6">
+        <button class="faq-toggle w-full flex items-center justify-between text-left">
+          <span class="font-semibold text-slate-800 pr-4">What services do you offer for LMS setup?</span>
+          <i class="fa-solid fa-chevron-down faq-chevron text-slate-400 transition-transform duration-300"></i>
+        </button>
+        <div class="faq-answer"><div><p class="text-slate-500 pt-3 text-sm">We handle everything — course creation, LMS setup, customization, and ongoing management.</p></div></div>
+      </div>
+      <div class="faq-item py-6">
+        <button class="faq-toggle w-full flex items-center justify-between text-left">
+          <span class="font-semibold text-slate-800 pr-4">Is the LMS mobile-friendly?</span>
+          <i class="fa-solid fa-chevron-down faq-chevron text-slate-400 transition-transform duration-300"></i>
+        </button>
+        <div class="faq-answer"><div><p class="text-slate-500 pt-3 text-sm">Yes, it's fully responsive for all devices — phones, tablets, and desktops.</p></div></div>
+      </div>
+      <div class="faq-item py-6">
+        <button class="faq-toggle w-full flex items-center justify-between text-left">
+          <span class="font-semibold text-slate-800 pr-4">Do you create the course content?</span>
+          <i class="fa-solid fa-chevron-down faq-chevron text-slate-400 transition-transform duration-300"></i>
+        </button>
+        <div class="faq-answer"><div><p class="text-slate-500 pt-3 text-sm">Yes, we create all the courses for you, tailored to your needs and audience.</p></div></div>
+      </div>
+      <div class="faq-item py-6">
+        <button class="faq-toggle w-full flex items-center justify-between text-left">
+          <span class="font-semibold text-slate-800 pr-4">Can you track learner progress?</span>
+          <i class="fa-solid fa-chevron-down faq-chevron text-slate-400 transition-transform duration-300"></i>
+        </button>
+        <div class="faq-answer"><div><p class="text-slate-500 pt-3 text-sm">We manage user tracking, progress reports, and course completion stats for you.</p></div></div>
+      </div>
+      <div class="faq-item py-6">
+        <button class="faq-toggle w-full flex items-center justify-between text-left">
+          <span class="font-semibold text-slate-800 pr-4">What other services does your agency offer?</span>
+          <i class="fa-solid fa-chevron-down faq-chevron text-slate-400 transition-transform duration-300"></i>
+        </button>
+        <div class="faq-answer"><div><p class="text-slate-500 pt-3 text-sm">We offer website development, 3D services, chatbot solutions, LMS platforms, and custom packaging design to help your business grow.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA BANNER ========== -->
+<section class="py-16 px-4">
+  <div class="max-w-4xl mx-auto text-center bg-gradient-to-r from-blue-600 to-indigo-600 rounded-3xl p-10 lg:p-16 reveal">
+    <h2 class="text-2xl lg:text-4xl font-800 text-white mb-4">Ready to Launch Your LMS?</h2>
+    <p class="text-blue-100 mb-8 max-w-lg mx-auto">Transform your expertise into a thriving online business. Let's build something amazing together.</p>
+    <a href="https://wa.me/918412888117" target="_blank" class="inline-flex items-center gap-2 px-8 py-4 bg-white text-blue-600 font-bold rounded-full shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+      Book a Free Consultation
+      <i class="fa-solid fa-arrow-right text-lg"></i>
+    </a>
+  </div>
+</section>
+
+<script>
+  /**
+   * LMS Modernization Suite - Main Application Logic
+   * 
+   * Features:
+   * 1. JSON-driven Hero Section (Dynamic Categories)
+   * 2. Automated Slide & Progress Management
+   * 3. Interactive Offering Tabs & Carousels
+   * 4. Animated Process Flow & Modals
+   * 5. Smooth Scroll & Intersection Observables
+   */
+
+  const heroData = {
+    title: "Start Your Own Business From Home",
+    subtitle: "Transform lives from your home with your unique expertise",
+    phrases: [
+      "Start Your Own Business From Home",
+      "Launch Your Business, Shape Your Future",
+      "Turn Your Ideas Into Income In The AI Era"
+    ],
+    categories: [{
+        id: "yoga",
+        tabName: "Yoga Experts",
+        icon: "fa-solid fa-person-rays",
+        title: "Yoga Experts",
+        badge: "Featured Category",
+        badgeIcon: "fa-solid fa-person-rays",
+        image: "https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=1920&q=80",
+        benefits: [
+          "Run online yoga classes",
+          "Provide wellness packages, including videos & guided sessions",
+          "Engage students with quizzes and progress tracking"
+        ],
+        ideas: [
+          "Virtual yoga studio",
+          "Personalized yoga sessions",
+          "Meditation and wellness programs"
+        ],
+        earnings: "₹6–9 Lakh",
+        earningsUnit: "/ Year",
+        ctaText: "Start Your Studio",
+        ctaLink: "https://wa.me/918412888117"
+      },
+      {
+        id: "dance",
+        tabName: "Dance Teachers",
+        icon: "fa-solid fa-person-walking",
+        title: "Dance Teachers",
+        badge: "Featured Category",
+        badgeIcon: "fa-solid fa-person-walking-dashed-line",
+        image: "https://images.unsplash.com/photo-1524594152303-9fd13543fe6e?auto=format&fit=crop&w=1920&q=80",
+        benefits: [
+          "Teach choreography globally",
+          "Scale your dance studio operations",
+          "24/7 access to video lessons"
+        ],
+        ideas: [
+          "Online dance academy",
+          "Wedding choreography courses",
+          "Fitness dance workshops"
+        ],
+        earnings: "₹3–6 Lakh",
+        earningsUnit: "/ Year",
+        ctaText: "Launch Virtual Academy",
+        ctaLink: "https://wa.me/918412888117"
+      },
+      {
+        id: "math-science",
+        tabName: "Math / Science Teachers",
+        icon: "fa-solid fa-calculator",
+        title: "Math / Science Teachers",
+        badge: "Featured Category",
+        badgeIcon: "fa-solid fa-calculator",
+        image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1920&q=80",
+        benefits: [
+          "Online supplementary materials",
+          "Blended learning support",
+          "Automated testing & tracking"
+        ],
+        ideas: [
+          "Competitive exam coaching",
+          "Interactive lab simulations",
+          "1-on-1 premium tutoring"
+        ],
+        earnings: "₹9–18 Lakh",
+        earningsUnit: "/ Year",
+        ctaText: "Scale Your Teaching",
+        ctaLink: "https://wa.me/918412888117"
+      },
+      {
+        id: "singers",
+        tabName: "Singers & Vocal Coaches",
+        icon: "fa-solid fa-microphone-lines",
+        title: "Singers & Vocal Coaches",
+        badge: "Featured Category",
+        badgeIcon: "fa-solid fa-microphone-lines",
+        image: "https://images.unsplash.com/photo-1598387181032-a3103a2db5b3?auto=format&fit=crop&w=1920&q=80",
+        benefits: [
+          "Online voice training portal",
+          "Automated course materials delivery",
+          "Live progress tracking hooks"
+        ],
+        ideas: [
+          "Professional vocal coaching",
+          "Breathwork masterclasses",
+          "Cover song production training"
+        ],
+        earnings: "₹3–5 Lakh",
+        earningsUnit: "/ Year",
+        ctaText: "Teach Vocals Globally",
+        ctaLink: "https://wa.me/918412888117"
+      },
+      {
+        id: "music",
+        tabName: "Music Trainers",
+        icon: "fa-solid fa-guitar",
+        title: "Music Trainers",
+        badge: "Featured Category",
+        badgeIcon: "fa-solid fa-guitar",
+        image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1920&q=80",
+        benefits: [
+          "Instrument video lessons",
+          "Personalized student feedback",
+          "Certification quizzes integration"
+        ],
+        ideas: [
+          "Guitar / Piano academy",
+          "Music theory bootcamps",
+          "Performance workshops"
+        ],
+        earnings: "₹3–5 Lakh",
+        earningsUnit: "/ Year",
+        ctaText: "Start Music School",
+        ctaLink: "https://wa.me/918412888117"
+      },
+      {
+        id: "physio",
+        tabName: "Physical Therapists",
+        icon: "fa-solid fa-heart-pulse",
+        title: "Physical Therapists",
+        badge: "Featured Category",
+        badgeIcon: "fa-solid fa-briefcase-medical",
+        image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=80",
+        benefits: [
+          "Online health consultations portal",
+          "Guided rehab video coaching",
+          "Client recovery tracking tools"
+        ],
+        ideas: [
+          "Remote physiotherapy bank",
+          "Posture correction courses",
+          "Athlete rehab programs"
+        ],
+        earnings: "₹5–7 Lakh",
+        earningsUnit: "/ Year",
+        ctaText: "Virtual Health Practice",
+        ctaLink: "https://wa.me/918412888117"
+      },
+      {
+        id: "coaches",
+        tabName: "Coaches & Trainers",
+        icon: "fa-solid fa-user-tie",
+        title: "Coaches & Trainers",
+        badge: "Featured Category",
+        badgeIcon: "fa-solid fa-bullseye",
+        image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1920&q=80",
+        benefits: [
+          "Create & sell skills courses",
+          "Automated course content delivery",
+          "Quiz & assignment engine tools"
+        ],
+        ideas: [
+          "Leadership coaching portal",
+          "Public speaking masterclasses",
+          "Productivity workshops"
+        ],
+        earnings: "₹6–9 Lakh",
+        earningsUnit: "/ Year",
+        ctaText: "Monetize Your Skills",
+        ctaLink: "https://wa.me/918412888117"
+      },
+      {
+        id: "exam-prep",
+        tabName: "Tutors & Exam Prep",
+        icon: "fa-solid fa-book-open-reader",
+        title: "Tutors & Exam Prep",
+        badge: "Featured Category",
+        badgeIcon: "fa-solid fa-pen-to-square",
+        image: "https://images.unsplash.com/photo-1629360057380-18b15b42e650?auto=format&fit=crop&w=1920&q=80",
+        benefits: [
+          "Exam prep content delivery",
+          "Mock test automation portal",
+          "Student performance tracking"
+        ],
+        ideas: [
+          "SAT / GRE prep academy",
+          "Concept-based learning series",
+          "Group active-study sessions"
+        ],
+        earnings: "₹4–6 Lakh",
+        earningsUnit: "/ Year",
+        ctaText: "Scale Your Academy",
+        ctaLink: "https://wa.me/918412888117"
+      },
+      {
+        id: "corporate",
+        tabName: "Corporate Trainers",
+        icon: "fa-solid fa-building-user",
+        title: "Corporate Trainers",
+        badge: "Featured Category",
+        badgeIcon: "fa-solid fa-building",
+        image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1920&q=80",
+        benefits: [
+          "Scalable employee training portal",
+          "Centralized training & resource hub",
+          "Performance reports & analytics engine"
+        ],
+        ideas: [
+          "Leadership development series",
+          "Soft skills training modules",
+          "Employee onboarding masterclasses"
+        ],
+        earnings: "₹12–45 Lakh",
+        earningsUnit: "/ Year",
+        ctaText: "B2B Training Solutions",
+        ctaLink: "https://wa.me/918412888117"
+      },
+      {
+        id: "creators",
+        tabName: "Content Creators",
+        icon: "fa-solid fa-clapperboard",
+        title: "Content Creators",
+        badge: "Featured Category",
+        badgeIcon: "fa-solid fa-film",
+        image: "https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=1920&q=80",
+        benefits: [
+          "Monetize video content effectively",
+          "Subscription-based course access",
+          "Auto-certification engine for fans"
+        ],
+        ideas: [
+          "Influencer niche masterclasses",
+          "Digital asset and template shop",
+          "Exclusive fan education courses"
+        ],
+        earnings: "₹5–10 Lakh",
+        earningsUnit: "/ Year",
+        ctaText: "Own Your Platform",
+        ctaLink: "https://wa.me/918412888117"
+      },
+      {
+        id: "wellness",
+        tabName: "Wellness Coaches",
+        icon: "fa-solid fa-leaf",
+        title: "Wellness Coaches",
+        badge: "Featured Category",
+        badgeIcon: "fa-solid fa-leaf",
+        image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1920&q=80",
+        benefits: [
+          "Online health coaching portal",
+          "Mental health & mindfulness courses",
+          "Nutritional & habit tracking tools"
+        ],
+        ideas: [
+          "Holistic health guide series",
+          "Stress management masterclasses",
+          "Personalized wellness programs"
+        ],
+        earnings: "₹5–8 Lakh",
+        earningsUnit: "/ Year",
+        ctaText: "Impact Lives Online",
+        ctaLink: "https://wa.me/918412888117"
+      },
+      {
+        id: "consultants",
+        tabName: "Consulting Professionals",
+        icon: "fa-solid fa-briefcase",
+        title: "Consulting Professionals",
+        badge: "Featured Category",
+        badgeIcon: "fa-solid fa-briefcase",
+        image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1920&q=80",
+        benefits: [
+          "Expert knowledge sharing portal",
+          "Private client portal & board",
+          "Secure document management tools"
+        ],
+        ideas: [
+          "Strategy consulting courses",
+          "Industry-specific masterclasses",
+          "Corporate advisory programs"
+        ],
+        earnings: "₹15–50 Lakh",
+        earningsUnit: "/ Year",
+        ctaText: "Expert Consulting",
+        ctaLink: "https://wa.me/918412888117"
+      },
+      {
+        id: "chefs",
+        tabName: "Chefs",
+        icon: "fa-solid fa-utensils",
+        title: "Chefs",
+        badge: "Featured Category",
+        badgeIcon: "fa-solid fa-utensils",
+        image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1920&q=80",
+        benefits: [
+          "Virtual cooking class academy",
+          "Dyanmic recipe libraries & hub",
+          "Meal plan subscription portals"
+        ],
+        ideas: [
+          "Signature dish masterclasses",
+          "Dietary-focused cooking series",
+          "Junior budding chef courses"
+        ],
+        earnings: "₹4–8 Lakh",
+        earningsUnit: "/ Year",
+        ctaText: "Start Cooking School",
+        ctaLink: "https://wa.me/918412888117"
+      },
+      {
+        id: "hr",
+        tabName: "HR & Recruitment",
+        icon: "fa-solid fa-users-gear",
+        title: "HR & Recruitment Firms",
+        badge: "Featured Category",
+        badgeIcon: "fa-solid fa-users",
+        image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1920&q=80",
+        benefits: [
+          "Candidate assessment engine portal",
+          "Training & upskilling hub tools",
+          "Digital onboarding portal access"
+        ],
+        ideas: [
+          "Interview prep masterclasses",
+          "Corporate recruitment training",
+          "Skills direct assessment shop"
+        ],
+        earnings: "₹8–20 Lakh",
+        earningsUnit: "/ Year",
+        ctaText: "Optimize Recruitment",
+        ctaLink: "https://wa.me/918412888117"
+      },
+      {
+        id: "entrepreneurs",
+        tabName: "Entrepreneurs & SMBs",
+        icon: "fa-solid fa-rocket",
+        title: "Entrepreneurs & SMBs",
+        badge: "Featured Category",
+        badgeIcon: "fa-solid fa-rocket",
+        image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80",
+        benefits: [
+          "Internal/External training portals",
+          "Courses for customer onboarding",
+          "Auto-skill certification for growth"
+        ],
+        ideas: [
+          "Scalable business operations",
+          "Global market reach modules",
+          "Resource planning workshops"
+        ],
+        earnings: "₹6–18 Lakh",
+        earningsUnit: "/ Year",
+        ctaText: "Scale Your Business",
+        ctaLink: "https://wa.me/918412888117"
+      }
+    ]
+  };
+
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. Initialize State
+    let currentSlideIndex = 0;
+    const SLIDE_DURATION = 1500;
+    let startTime = Date.now();
+    let animationId = null;
+
+    // 2. DOM Elements
+    const slidesContainer = document.getElementById('hero-slides-container');
+    const tabsContainer = document.getElementById('hero-tabs-list');
+    const panelsContainer = document.getElementById('hero-panels-container');
+    const progressBar = document.querySelector('.hero-progress-bar');
+    const flipTarget = document.getElementById('flip-text');
+
+    /**
+     * Renders the Hero section dynamically based on heroData
+     */
+    function renderHero() {
+      if (!slidesContainer || !tabsContainer || !panelsContainer) return;
+
+      heroData.categories.forEach((cat, idx) => {
+        // Create Slide
+        const slide = document.createElement('div');
+        slide.className = `hero-slide ${idx === 0 ? 'active' : ''}`;
+        slide.innerHTML = `
+          <img src="${cat.image}" alt="${cat.title}" class="slide-bg">
+          <div class="hero-overlay"></div>
+        `;
+        slidesContainer.appendChild(slide);
+
+        // Create Tab
+        const tab = document.createElement('button');
+        tab.className = `biz-tab ${idx === 0 ? 'active' : ''}`;
+        tab.innerHTML = `<i class="${cat.icon} mr-2"></i> ${cat.tabName}`;
+        tab.onclick = () => goToSlide(idx);
+        tabsContainer.appendChild(tab);
+
+        // Create Panel
+        const panel = document.createElement('div');
+        panel.className = `biz-panel ${idx === 0 ? 'active' : ''}`;
+        panel.style.display = idx === 0 ? 'block' : 'none';
+        panel.innerHTML = `
+          <span class="section-badge mb-2"><i class="${cat.badgeIcon} mr-2"></i> ${cat.badge}</span>
+          <h3 class="text-3xl font-extrabold text-slate-900 mb-1">${cat.title}</h3>
+          
+          <p class="text-[13px] font-bold text-slate-900 mt-4 mb-2 uppercase tracking-wide border-b border-slate-200 pb-1">Benefits from LMS</p>
+          <ul class="biz-benefits mb-4 space-y-1.5">
+            ${cat.benefits.map(b => `<li class="flex items-center gap-3 text-base text-slate-700 font-medium"><i class="fa-solid fa-check text-blue-600 text-sm"></i> ${b}</li>`).join('')}
+          </ul>
+
+          <p class="text-[13px] font-bold text-slate-800 mt-5 mb-2 flex items-center gap-2">
+            <i class="fa-solid fa-lightbulb text-amber-500"></i> Business Ideas
+          </p>
+          <ul class="biz-ideas mb-6 space-y-1.5">
+            ${cat.ideas.map(i => `<li class="flex items-center gap-3 text-[15px] text-slate-700"><i class="fa-solid fa-arrow-right text-blue-500 text-xs"></i> ${i}</li>`).join('')}
+          </ul>
+
+          <div class="biz-earn mb-5">
+            <span class="bg-blue-50/80 text-blue-700 py-3 px-6 rounded-full text-2xl font-black border border-blue-100 shadow-sm">
+              ${cat.earnings} <span class="text-blue-500 text-base font-semibold">${cat.earningsUnit}</span>
+            </span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="${cat.ctaLink}" class="cta-btn py-3 px-8 text-base">${cat.ctaText}</a>
+          </div>
+        `;
+        panelsContainer.appendChild(panel);
+      });
+    }
+
+    function goToSlide(index) {
+      const slides = document.querySelectorAll('.hero-slide');
+      const tabs = document.querySelectorAll('.biz-tab');
+      const panels = document.querySelectorAll('.biz-panel');
+
+      slides[currentSlideIndex].classList.remove('active');
+      tabs[currentSlideIndex].classList.remove('active');
+      panels[currentSlideIndex].classList.remove('active');
+      panels[currentSlideIndex].style.display = 'none';
+
+      currentSlideIndex = index;
+
+      slides[currentSlideIndex].classList.add('active');
+      tabs[currentSlideIndex].classList.add('active');
+      panels[currentSlideIndex].classList.add('active');
+      panels[currentSlideIndex].style.display = 'block';
+
+      // Scroll tab into view
+      const activeTab = tabs[currentSlideIndex];
+      tabsContainer.scrollTo({
+        top: activeTab.offsetTop - (tabsContainer.clientHeight / 2) + (activeTab.clientHeight / 2),
+        behavior: 'smooth'
+      });
+
+      startTime = Date.now();
+    }
+
+    function updateProgress() {
+      const elapsed = Date.now() - startTime;
+      const pct = Math.min((elapsed / SLIDE_DURATION) * 100, 100);
+      if (progressBar) progressBar.style.width = `${pct}%`;
+
+      if (elapsed >= SLIDE_DURATION) {
+        const nextIndex = (currentSlideIndex + 1) % heroData.categories.length;
+        goToSlide(nextIndex);
+      }
+      animationId = requestAnimationFrame(updateProgress);
+    }
+
+    // 3. Initialize Hero
+    renderHero();
+    if (heroData.categories.length > 0) {
+      animationId = requestAnimationFrame(updateProgress);
+    }
+
+    // 4. Text Rotation (Hero Title)
+    let phraseIndex = 0;
+    function rotateText() {
+      if (!flipTarget) return;
+      flipTarget.classList.add('flip-out');
+      setTimeout(() => {
+        flipTarget.classList.remove('flip-out');
+        phraseIndex = (phraseIndex + 1) % heroData.phrases.length;
+        flipTarget.textContent = heroData.phrases[phraseIndex];
+        flipTarget.classList.add('flip-in');
+        setTimeout(() => flipTarget.classList.remove('flip-in'), 600);
+      }, 600);
+    }
+    setInterval(rotateText, 4000);
+
+    // 5. Global Utility Actions
+    document.body.classList.add('js-loaded');
+
+    // Header Scroll Effect
+    const mainHeader = document.getElementById('belmans-header');
+    const headerInner = document.getElementById('header-inner');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        mainHeader.style.boxShadow = '0 10px 30px rgba(0,0,0,0.12)';
+        headerInner.classList.replace('h-20', 'h-16');
+        headerInner.classList.replace('md:h-24', 'md:h-20');
+      } else {
+        mainHeader.style.boxShadow = '0 4px 15px rgba(0,0,0,0.08)';
+        headerInner.classList.replace('h-16', 'h-20');
+        headerInner.classList.replace('md:h-20', 'md:h-24');
+      }
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        if (isHidden) {
+          mobileMenu.classList.remove('hidden');
+          setTimeout(() => {
+            mobileMenu.style.maxHeight = '600px';
+            menuIcon.classList.replace('fa-bars-staggered', 'fa-xmark');
+          }, 10);
+        } else {
+          mobileMenu.style.maxHeight = '0px';
+          menuIcon.classList.replace('fa-xmark', 'fa-bars-staggered');
+          setTimeout(() => mobileMenu.classList.add('hidden'), 300);
+        }
+      });
+
+      // Close menu on link click
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.style.maxHeight = '0px';
+          menuIcon.classList.replace('fa-xmark', 'fa-bars-staggered');
+          setTimeout(() => mobileMenu.classList.add('hidden'), 300);
+        });
+      });
+    }
+
+    // Set Current Year
+    const yearEl = document.getElementById('current-year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    // Offering Tabs
+    const offerTabs = document.querySelectorAll('.offer-tab-btn');
+    const offerPanels = document.querySelectorAll('.offering-content');
+    offerTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        offerTabs.forEach(t => t.classList.remove('active'));
+        offerPanels.forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        const target = document.getElementById(tab.dataset.target);
+        if (target) target.classList.add('active');
+      });
+    });
+
+    // Carousels
+    function initCarousel(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const slides = el.querySelectorAll('.carousel-slide');
+      const dots = el.querySelectorAll('.dot');
+      const label = el.querySelector('.carousel-label');
+      let idx = 0;
+      
+      const labels = {
+        'carousel-setup': ['Course Creation', 'Quiz Creation', 'Notifications & Emails'],
+        'carousel-maintain': ['Student Progress', 'Optimizing Videos', 'Community Creation'],
+        'carousel-video': ['Trimming Videos', 'Audio Editing', 'Color Correction']
+      };
+
+      setInterval(() => {
+        slides[idx].classList.remove('active');
+        dots[idx].classList.remove('active');
+        idx = (idx + 1) % slides.length;
+        slides[idx].classList.add('active');
+        dots[idx].classList.add('active');
+        if (label && labels[id]) label.textContent = labels[id][idx];
+      }, 3000);
+    }
+    ['carousel-setup', 'carousel-maintain', 'carousel-video'].forEach(initCarousel);
+
+    // FAQ
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // Reveal on Scroll
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    // Stats Count Up
+    const countObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const el = e.target;
+          const target = parseInt(el.dataset.target);
+          const suffix = el.dataset.suffix || '';
+          let current = 0;
+          const step = Math.ceil(target / 50);
+          const interval = setInterval(() => {
+            current += step;
+            if (current >= target) {
+              current = target;
+              clearInterval(interval);
+            }
+            el.textContent = current + suffix;
+          }, 30);
+          countObs.unobserve(el);
+        }
+      });
+    });
+    document.querySelectorAll('.count-up').forEach(el => countObs.observe(el));
+
+    // Glow Cards Parallax
+    document.querySelectorAll('.glow-card, .stat-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        
+        if (card.classList.contains('stat-card')) {
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const tx = (e.clientY-rect.top - centerY) / 10;
+          const ty = (centerX - (e.clientX-rect.left)) / 10;
+          card.style.transform = `perspective(1000px) rotateX(${tx}deg) rotateY(${ty}deg) translateY(-8px)`;
+        }
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // Process Flow Animation
+    const processSection = document.getElementById('processSection');
+    const fillLine = document.querySelector('.process-fill-line');
+    if (processSection && fillLine) {
+      new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting) {
+          fillLine.style.width = '100%';
+          const circles = document.querySelectorAll('.step-number-circle');
+          circles.forEach((c, i) => {
+            setTimeout(() => {
+              c.classList.add('active');
+              if (i >= 2) c.classList.add('active-blue'); 
+            }, i * 2000); 
+          });
+        }
+      }, { threshold: 0.4 }).observe(processSection);
+    }
+
+    // Modal System
+    const modal = document.getElementById('belmansModal');
+    const modalBackdrop = document.getElementById('belmansBackdrop');
+    const modalClose = document.getElementById('belmansClose');
+    
+    function openModal(data) {
+      if (!modal || !data) return;
+      document.getElementById('belmansTitle').textContent = data.title;
+      document.getElementById('belmansIcon').innerHTML = `<i class="${data.icon}"></i>`;
+      document.getElementById('belmansSubtitle').textContent = data.subtitle;
+      document.getElementById('belmansBody').innerHTML = data.body;
+      
+      modal.classList.add('belmans-active');
+      setTimeout(() => {
+        modal.classList.add('belmans-visible');
+        modal.classList.remove('opacity-0', 'pointer-events-none', 'hidden');
+      }, 10);
+      
+      const content = document.getElementById('belmansContent');
+      if(content) {
+          content.classList.remove('scale-95', 'translate-y-4');
+          content.classList.add('scale-100', 'translate-y-0');
+      }
+    }
+
+    function closeModal() {
+      modal.classList.remove('belmans-visible');
+      
+      const content = document.getElementById('belmansContent');
+      if(content) {
+          content.classList.remove('scale-100', 'translate-y-0');
+          content.classList.add('scale-95', 'translate-y-4');
+      }
+
+      setTimeout(() => {
+         modal.classList.remove('belmans-active');
+         modal.classList.add('opacity-0', 'pointer-events-none', 'hidden');
+      }, 300);
+    }
+
+    if (modalClose) modalClose.onclick = closeModal;
+    if (modalBackdrop) modalBackdrop.onclick = closeModal;
+
+    // Process Steps Content
+    const processData = {
+      discovery: {
+        title: 'Discovery Phase',
+        icon: 'fa-solid fa-magnifying-glass-chart',
+        subtitle: 'Understanding your vision and defining scope.',
+        body: '<p class="mb-4">We start by deeply analyzing your requirements to ensure the perfect fit for your online course business.</p><div class="bg-blue-50 p-4 rounded-xl border border-blue-100"><h5 class="font-bold text-blue-800 mb-2">Key Activities:</h5><ul class="space-y-2 text-sm text-slate-600"><li><i class="fa-solid fa-check text-blue-500 mr-2"></i> Initial Consultation & Needs Analysis</li><li><i class="fa-solid fa-check text-blue-500 mr-2"></i> Technical Scope Definition</li><li><i class="fa-solid fa-check text-blue-500 mr-2"></i> Project Roadmap Development</li></ul></div>'
+      },
+      development: {
+        title: 'Development Phase',
+        icon: 'fa-solid fa-laptop-code',
+        subtitle: 'Building features to enhance your course experience.',
+        body: '<p class="mb-4">Our agile development process ensures your LMS is built with custom features tailored to your goals.</p><div class="bg-indigo-50 p-4 rounded-xl border border-indigo-100"><h5 class="font-bold text-indigo-800 mb-2">Build Focus:</h5><ul class="space-y-2 text-sm text-slate-600"><li><i class="fa-solid fa-check text-indigo-500 mr-2"></i> Custom UI/UX Implementation</li><li><i class="fa-solid fa-check text-indigo-500 mr-2"></i> Feature Logic & Integrations</li><li><i class="fa-solid fa-check text-indigo-500 mr-2"></i> Performance Optimization</li></ul></div>'
+      },
+      delivery: {
+        title: 'Delivery Phase',
+        icon: 'fa-solid fa-truck-ramp-box',
+        subtitle: 'Going live with minimal downtime.',
+        body: '<p class="mb-4">We handle the technical heavy lifting to ensure your transition to live is smooth and stress-free.</p><div class="bg-purple-50 p-4 rounded-xl border border-purple-100"><h5 class="font-bold text-purple-800 mb-2">Launch Checklist:</h5><ul class="space-y-2 text-sm text-slate-600"><li><i class="fa-solid fa-check text-purple-500 mr-2"></i> Rigorous Final Testing</li><li><i class="fa-solid fa-check text-purple-500 mr-2"></i> DNS & Domain Setup</li><li><i class="fa-solid fa-check text-purple-500 mr-2"></i> Admin & Instructor Training</li></ul></div>'
+      },
+      maintenance: {
+        title: 'Maintenance Phase',
+        icon: 'fa-solid fa-screwdriver-wrench',
+        subtitle: 'Continuous performance and monthly support.',
+        body: '<p class="mb-4">We stay by your side long after launch to keep your platform running at peak performance.</p><div class="bg-pink-50 p-4 rounded-xl border border-pink-100"><h5 class="font-bold text-pink-800 mb-2">Included Support:</h5><ul class="space-y-2 text-sm text-slate-600"><li><i class="fa-solid fa-check text-pink-500 mr-2"></i> Monthly Security Updates</li><li><i class="fa-solid fa-check text-pink-500 mr-2"></i> Bug Fixes & Tuning</li><li><i class="fa-solid fa-check text-pink-500 mr-2"></i> Feature Roadmap Advisory</li></ul></div>'
+      }
+    };
+
+    document.querySelectorAll('.process-step-item, .info-trigger').forEach(item => {
+      item.addEventListener('click', () => {
+        const id = item.dataset.step || item.dataset.infoKey;
+        if (processData[id]) openModal(processData[id]);
+        else {
+          // Handle Info Triggers (Suitable For)
+          const info = {
+            'doctors': { 
+                title: 'Doctors & Medical Professionals', icon: 'fa-solid fa-user-doctor', subtitle: 'Patient Education & Telehealth',
+                desc: 'Digital platforms enable doctors to extend patient care beyond the clinic. Host informational videos, post-op care tutorials, and health guides in a secure portal. It reduces repeated consultations for simple queries and positions you as a modern, forward-thinking medical authority.',
+                conclusion: 'A well-informed patient is a healthier patient—and a loyal one.'
+            },
+            'real-estate-agents': { 
+                title: 'Real Estate Agents', icon: 'fa-solid fa-house-user', subtitle: 'Virtual Tours & Client Onboarding',
+                desc: 'Give your clients a 24/7 digital concierge. Track buyer preferences, offer virtual property tours, and automate the onboarding process for new listings. This streamlined approach saves time and builds immediate trust with high-net-worth clients.',
+                conclusion: 'Close deals faster by offering a premium, digital-first property experience.'
+            },
+            'insurance-advisors': { 
+                title: 'Insurance Advisors', icon: 'fa-solid fa-shield-halved', subtitle: 'Policy Training & Client Portals',
+                desc: 'Demystify complex insurance policies using easy-to-understand online modules. Educate your clients on the nuances of health, life, and asset insurance through structured, secure portals, drastically reducing sales friction.',
+                conclusion: 'Educated clients buy more policies. Simplify their decision-making.'
+            },
+            'cas': { 
+                title: 'Chartered Accountants', icon: 'fa-solid fa-file-invoice-dollar', subtitle: 'Tax Guides & Compliance Hubs',
+                desc: 'Position your firm as an industry thought leader. Use an LMS to share critical tax updates, financial compliance courses, and investment strategies with your clients. This keeps your clientele engaged year-round, not just during tax season.',
+                conclusion: 'Turn mandatory compliance into an engaging value-add for your clients.'
+            },
+            'it-banking': { 
+                title: 'IT & Banking Professionals', icon: 'fa-solid fa-building-columns', subtitle: 'Skill Monetization & Mentorship',
+                desc: 'Leverage your corporate experience by building training courses for junior professionals. Whether it’s software architecture, fintech regulations, or leadership skills, package your knowledge into high-ticket certification programs.',
+                conclusion: 'Your industry experience is invaluable—monetize it globally.'
+            },
+            'consultants': { 
+                title: 'Consultants', icon: 'fa-solid fa-briefcase', subtitle: 'B2B Advisory & Strategy Academies',
+                desc: 'Move away from trading hours for dollars. Productize your consulting frameworks into scalable, automated coaching programs. Clients can consume your foundational strategies online, leaving live sessions for high-value custom advisory.',
+                conclusion: 'Scale your consulting firm exponentially without cloning yourself.'
+            },
+            'tech-startups': { 
+                title: 'Tech Startups', icon: 'fa-solid fa-rocket', subtitle: 'Rapid Onboarding & Investor Docs',
+                desc: 'Fast-moving startups need efficient training. Centralize your developer onboarding, product wikis, and investor pitch decks in one secure location. Bring new hires up to speed in days instead of weeks, keeping your team lean and agile.',
+                conclusion: 'Speed is your ultimate advantage. Automate your internal growth.'
+            },
+            'fintech': { 
+                title: 'Fintech Startups', icon: 'fa-solid fa-chart-pie', subtitle: 'Security Training & User Guides',
+                desc: 'Trust is paramount in fintech. Educate your users on financial literacy and the security of your app while internally training your team on strict regulatory compliance and risk management protocols.',
+                conclusion: 'Build user trust and internal compliance simultaneously.'
+            },
+            'wellness': { 
+                title: 'Health & Wellness', icon: 'fa-solid fa-leaf', subtitle: 'Digital Programs & Nutrition Plans',
+                desc: 'Transition from local fitness classes to global wellness programs. Offer subscription-based access to workout videos, mental health masterclasses, and interactive nutrition tracking for thousands of concurrent users.',
+                conclusion: 'Take your wellness brand from the studio to the entire world.'
+            },
+            'ecommerce': { 
+                title: 'E-commerce', icon: 'fa-solid fa-cart-shopping', subtitle: 'Product Education & Team Training',
+                desc: 'High-ticket or complex products require education. Create engaging video tutorials that show customers how to get the most out of their purchases, significantly reducing return rates and boosting brand advocacy.',
+                conclusion: 'Educated buyers don’t return products—they buy more of them.'
+            },
+            'edtech': { 
+                title: 'EdTech Companies', icon: 'fa-solid fa-graduation-cap', subtitle: 'White-Label LMS & Assessments',
+                desc: 'Upgrade your educational offerings with a custom-engineered LMS. We provide the robust architecture needed for high-volume video hosting, dynamic assessments, and gamified student progress tracking.',
+                conclusion: 'Deliver a frictionless, world-class learning experience.'
+            },
+            'real-estate': { 
+                title: 'Real Estate Networks', icon: 'fa-solid fa-city', subtitle: 'Agent Training & Certification',
+                desc: 'Standardize the success of your entire broker network. Deploy a centralized training hub that ensures every agent is up-to-date on market trends, legal compliance, and elite sales tactics.',
+                conclusion: 'Equip your agents with the digital tools to dominate the market.'
+            },
+            'food-delivery': { 
+                title: 'Food & Delivery Apps', icon: 'fa-solid fa-motorcycle', subtitle: 'Driver Onboarding & Safety',
+                desc: 'Manage thousands of fleet partners with automated, multilingual safety courses and onboarding protocols. Ensure service quality and drastically cut down the manual overhead of managing large delivery teams.',
+                conclusion: 'Automate fleet compliance at scale.'
+            },
+            'real-estate-builders': { 
+                title: 'Real Estate Builders', icon: 'fa-solid fa-helmet-safety', subtitle: 'Project Portals & Vendor Training',
+                desc: 'Streamline large-scale development projects. Offer virtual reality project walkthroughs for investors, while running strict digital safety and compliance certification courses for all on-site contractors.',
+                conclusion: 'Build transparency with investors and safety with your crew.'
+            },
+            'co-op-societies': { 
+                title: 'Co-Op Societies', icon: 'fa-solid fa-people-roof', subtitle: 'Community Guidelines & Event Hubs',
+                desc: 'Modernize community management. Digital portals can host resident onboarding guidelines, society rulebooks, and maintenance request protocols, keeping large residential complexes organized and transparent.',
+                conclusion: 'Foster a connected, organized, and informed residential community.'
+            },
+            'law-firms': { 
+                title: 'Law Firms', icon: 'fa-solid fa-gavel', subtitle: 'Legal Education & Case Libraries',
+                desc: 'Distinguish your practice by offering premium legal education. Create an internal library for junior associates or public-facing foundational courses for corporate clients navigating complex compliance landscapes.',
+                conclusion: 'Transform your legal expertise into a scalable digital asset.'
+            },
+            'pharmacies': { 
+                title: 'Pharmacies & Retail Health', icon: 'fa-solid fa-prescription-bottle-medical', subtitle: 'Staff Training & Product Knowledge',
+                desc: 'Keep your staff sharp on the latest pharmaceutical developments and customer service protocols. A digital training hub ensures standard compliance across multiple franchise locations without expensive in-person seminars.',
+                conclusion: 'Ensure precision and compliance across your entire retail network.'
+            },
+            'hotels': { 
+                title: 'Hotels & Hospitality', icon: 'fa-solid fa-bell-concierge', subtitle: 'Guest Protocols & Staff Excellence',
+                desc: 'The hospitality industry runs on service quality. Automate the training of your housekeeping, concierge, and management teams to ensure a uniform, 5-star guest experience across all your properties.',
+                conclusion: 'Deliver flawless hospitality through standardized digital training.'
+            },
+            'accounting-firms': { 
+                title: 'Accounting Firms', icon: 'fa-solid fa-calculator', subtitle: 'Corporate Tax & Audit Coaching',
+                desc: 'Offer B2B courses on financial literacy, software tools (like Tally or QuickBooks), and corporate tax strategy. By educating your clients, you build immense trust and position your firm as an essential business partner.',
+                conclusion: 'Educate your corporate clients to secure lifelong partnerships.'
+            },
+            'dance-academies': { 
+                title: 'Dance Academies', icon: 'fa-solid fa-person-walking', subtitle: 'Global Choreography Subscriptions',
+                desc: 'Break free from local studio limits. Offer choreography masterclasses, step-by-step video tutorials, and live workshops to a global audience, creating a powerful recurring revenue stream.',
+                conclusion: 'Turn your local passion into a global, scalable academy.'
+            },
+            'small-banks': { 
+                title: 'Small Banks & Credit Unions', icon: 'fa-solid fa-vault', subtitle: 'Financial Literacy & Compliance',
+                desc: 'Empower your customers with digital courses on wealth management and loan planning. Internally, secure your operations with robust, auditable training on the latest banking regulations and cybersecurity protocols.',
+                conclusion: 'Build community trust through financial empowerment.'
+            },
+            'schools': { 
+                title: 'Schools & K-12', icon: 'fa-solid fa-school', subtitle: 'Hybrid Learning & Parent Portals',
+                desc: 'Future-proof your educational institution. Deploy a user-friendly digital ecosystem that hosts interactive assignments, tracks student analytics, and provides absolute transparency for engaged parents.',
+                conclusion: 'Drive student success with modern, interactive digital classrooms.'
+            },
+            'hospitals': { 
+                title: 'Hospitals & Clinics', icon: 'fa-solid fa-hospital', subtitle: 'Staff Certification & Patient Care',
+                desc: 'Manage continuous medical education (CME) and equipment training for your staff efficiently. Additionally, offer pre- and post-operative digital care guides to improve patient recovery metrics and satisfaction.',
+                conclusion: 'Elevate operational efficiency and patient safety simultaneously.'
+            },
+            'training-centers': { 
+                title: 'Training Centers', icon: 'fa-solid fa-chalkboard-user', subtitle: 'Digitizing Curriculum',
+                desc: 'Take your physical curriculum online. Monetize your best instructors by packaging their classes into premium digital courses, allowing you to cater to thousands of students without adding physical infrastructure.',
+                conclusion: 'Scale your enrollment infinitely without adding a single desk.'
+            },
+            'real-estate-agencies': { 
+                title: 'Real Estate Agencies', icon: 'fa-solid fa-building-user', subtitle: 'Broker Training & Market Analysis',
+                desc: 'Onboard hundreds of brokers efficiently using digital playbooks. Centralize market analysis, negotiation tactics, and sales training so every agent represents your firm with peak professionalism.',
+                conclusion: 'Empower your agents to close more deals, faster.'
+            },
+            'consulting-firms': { 
+                title: 'Consulting Firms', icon: 'fa-solid fa-handshake-angle', subtitle: 'Enterprise Strategy Academies',
+                desc: 'Create highly secure, private learning portals for your enterprise clients. Deliver your strategic frameworks, change management programs, and executive coaching digitally, securing high-ticket corporate retainers.',
+                conclusion: 'Productize your high-end intellectual property.'
+            }
+          };
+
+          const rawId = item.dataset.infoKey;
+          
+          if (info[rawId]) {
+              const data = info[rawId];
+              // Format with rich HTML
+              const formattedBody = `
+                  <p class="mb-5 text-slate-600 text-[15px] leading-relaxed">${data.desc}</p>
+                  <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-5 rounded-xl border border-blue-100 shadow-inner">
+                      <p class="text-blue-800 font-bold mb-0 text-center text-[17px] italic">"${data.conclusion}"</p>
+                  </div>
+              `;
+              openModal({ title: data.title, icon: data.icon, subtitle: data.subtitle, body: formattedBody });
+          } else {
+              // Fallback for missing keys
+              const titleCase = rawId ? rawId.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') : 'Business';
+              const genericBody = `
+                  <p class="mb-5 text-slate-600 text-[15px] leading-relaxed">Implementing a tailored Learning Management System allows your business to automate training, engage your target audience globally, and create powerful new revenue streams using your existing expertise.</p>
+                  <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-5 rounded-xl border border-blue-100 shadow-inner">
+                      <p class="text-blue-800 font-bold mb-0 text-center text-[17px] italic">"Scale efficiently by shifting your operations and knowledge into the digital realm."</p>
+                  </div>
+              `;
+              openModal({ title: titleCase, icon: 'fa-solid fa-lightbulb', subtitle: 'Digital Transformation', body: genericBody });
+          }
+        }
+      });
+    });
+
+    // ===== STICKY REVEAL ANIMATION =====
+    const stickyReveal = document.getElementById('stickyReveal');
+    if (stickyReveal) {
+      const screen = document.getElementById('laptopScreen');
+      const indicator = document.getElementById('scrollIndicator');
+      const label = document.getElementById('stageLabel');
+      const burstEl = document.getElementById('burstContainer');
+      const video = document.getElementById('actualVideo');
+      const videoOverlay = document.getElementById('videoPlayOverlay');
+
+      const stages = [
+        { id: 'lms-nav', at: 0.08, label: 'Course Navigation', dir: 'top', bx: 50, by: 5 },
+        { id: 'lms-sidebar', at: 0.15, label: 'Instructor Profile', dir: 'left', bx: 14, by: 30 },
+        { id: 'lms-tutor', at: 0.20, label: 'Meet Your Coach', special: 'pop', bx: 14, by: 25 },
+        { id: 'lms-actions', at: 0.28, label: 'Track Progress', dir: 'left', bx: 14, by: 55 },
+        { id: 'lms-modules', at: 0.35, label: 'Curriculum Loaded', dir: 'left', bx: 14, by: 75 },
+        { id: 'mod-1', at: 0.38, label: 'Lesson 1 Ready', special: 'fade', bx: 14, by: 82 },
+        { id: 'mod-2', at: 0.40, label: 'Lesson 2 Ready', special: 'fade', bx: 14, by: 84 },
+        { id: 'mod-3', at: 0.42, label: 'Lesson 3 Ready', special: 'fade', bx: 14, by: 86 },
+        { id: 'mod-4', at: 0.44, label: 'Lesson 4 Ready', special: 'fade', bx: 14, by: 88 },
+        { id: 'mod-5', at: 0.46, label: 'Lesson 5 Ready', special: 'fade', bx: 14, by: 90 },
+        { id: 'mod-6', at: 0.48, label: 'Lesson 6 Ready', special: 'fade', bx: 14, by: 92 },
+        { id: 'mod-7', at: 0.50, label: 'Lesson 7 Ready', special: 'fade', bx: 14, by: 94 },
+        { id: 'mod-8', at: 0.52, label: 'Lesson 8 Ready', special: 'fade', bx: 14, by: 96 },
+        { id: 'mod-9', at: 0.54, label: 'Lesson 9 Ready', special: 'fade', bx: 14, by: 98 },
+        { id: 'mod-10', at: 0.56, label: 'Lesson 10 Ready', special: 'fade', bx: 14, by: 99 },
+        { id: 'lms-video', at: 0.65, label: 'Interactive Player', dir: 'right', bx: 64, by: 40 },
+        { id: 'lms-controls', at: 0.75, label: 'Course Experience', dir: 'bottom', bx: 64, by: 70 },
+        { id: 'lms-desc', at: 0.85, label: 'Project Insights', special: 'typewriter', bx: 64, by: 88 }
+      ];
+      const done = new Set();
+      let screenLit = false;
+
+      function burst(bxPct, byPct, n) {
+        const sw = screen.offsetWidth;
+        const sh = screen.offsetHeight;
+        const cx = sw * bxPct / 100;
+        const cy = sh * byPct / 100;
+        for (let i = 0; i < n; i++) {
+          const p = document.createElement('div');
+          const sz = 3 + Math.random() * 5;
+          p.style.cssText = 'position:absolute;border-radius:50%;pointer-events:none;z-index:30;';
+          p.style.left = cx + 'px';
+          p.style.top = cy + 'px';
+          p.style.width = p.style.height = sz + 'px';
+          p.style.background = ['#3b82f6','#6366f1','#8b5cf6','#22c55e','#f59e0b','#ec4899'][Math.floor(Math.random() * 6)];
+          burstEl.appendChild(p);
+          const angle = (Math.PI * 2 / n) * i + (Math.random() - 0.5);
+          const dist = 25 + Math.random() * 55;
+          anime({
+            targets: p,
+            translateX: Math.cos(angle) * dist,
+            translateY: Math.sin(angle) * dist,
+            opacity: [1, 0],
+            scale: [1, 0],
+            duration: 500 + Math.random() * 400,
+            easing: 'easeOutCubic',
+            complete: () => p.remove()
+          });
+        }
+      }
+
+      function typeWriter(targetId, text, speed, callback) {
+        const target = document.getElementById(targetId);
+        if (!target) return;
+        target.textContent = '';
+        let i = 0;
+        function type() {
+          if (i < text.length) {
+            target.textContent += text.charAt(i);
+            i++;
+            setTimeout(type, speed);
+          } else if (callback) {
+            callback();
+          }
+        }
+        type();
+      }
+
+      function showLabel(text) {
+        label.textContent = text;
+        label.classList.add('visible');
+        clearTimeout(label._t);
+        label._t = setTimeout(() => label.classList.remove('visible'), 2500);
+      }
+
+      function onRevealScroll() {
+        const rect = stickyReveal.getBoundingClientRect();
+        const total = stickyReveal.offsetHeight - window.innerHeight;
+        const ratio = Math.max(0, Math.min(1, -rect.top / total));
+
+        if (indicator) indicator.style.opacity = ratio < 0.08 ? '1' : '0';
+        if (!screenLit && ratio > 0.05) { screenLit = true; screen.classList.add('lit'); }
+
+        stages.forEach(s => {
+          if (!done.has(s.id) && ratio >= s.at) {
+            done.add(s.id);
+            const el = document.getElementById(s.id);
+            if (!el) return;
+
+            if (s.special === 'pop') {
+              anime({
+                targets: el,
+                scale: [0.3, 1],
+                opacity: [0, 1],
+                duration: 1000,
+                easing: 'easeOutElastic(1, .6)',
+                begin: () => showLabel(s.label),
+                complete: () => burst(s.bx, s.by, 15)
+              });
+            } else if (s.special === 'typewriter') {
+              const fullDesc = "Unlock your potential with our immersive yoga foundation course. This module masterfully guides you through breathing basics, core alignment, and meditative flow.";
+              anime({
+                targets: el,
+                opacity: [0, 1],
+                duration: 500,
+                begin: () => {
+                  showLabel(s.label);
+                  typeWriter('typewriterTarget', 'Yoga Foundation Masterclass', 30, () => {
+                    setTimeout(() => typeWriter('descContent', fullDesc, 15), 500);
+                  });
+                },
+                complete: () => burst(s.bx, s.by, 12)
+              });
+            } else if (s.special === 'fade') {
+              anime({
+                targets: el,
+                opacity: [0, 1],
+                translateY: [10, 0],
+                duration: 500,
+                easing: 'easeOutQuad',
+                complete: () => burst(s.bx, s.by, 6)
+              });
+            } else {
+              let anim = { translateY: ['100%', '0%'] };
+              if (s.dir === 'top') anim = { translateY: ['-100%', '0%'] };
+              if (s.dir === 'left') anim = { translateX: ['-100%', '0%'] };
+              if (s.dir === 'right') anim = { translateX: ['100%', '0%'] };
+
+              anime({
+                targets: el, ...anim,
+                opacity: [0, 1],
+                duration: 800,
+                easing: 'easeOutCubic',
+                begin: () => showLabel(s.label),
+                complete: () => burst(s.bx, s.by, 12)
+              });
+            }
+          }
+        });
+      }
+
+      // Video Interactivity
+      function toggleVideo() {
+        if (video.paused) {
+          video.play();
+          videoOverlay.classList.add('hidden');
+          document.querySelector('#lms-controls .fa-play').classList.replace('fa-play', 'fa-pause');
+        } else {
+          video.pause();
+          videoOverlay.classList.remove('hidden');
+          document.querySelector('#lms-controls .fa-pause').classList.replace('fa-pause', 'fa-play');
+        }
+      }
+
+      videoOverlay.onclick = toggleVideo;
+      document.querySelector('#lms-controls .fa-play').onclick = toggleVideo;
+
+      video.ontimeupdate = () => {
+        const pct = (video.currentTime / video.duration) * 100;
+        document.querySelector('.ctrl-scrubber .played').style.width = pct + '%';
+        document.querySelector('.ctrl-scrubber .knob').style.left = pct + '%';
+        
+        const m = Math.floor(video.currentTime / 60);
+        const s = Math.floor(video.currentTime % 60);
+        const dm = Math.floor(video.duration / 60);
+        const ds = Math.floor(video.duration % 60);
+        document.querySelector('.ctrl-time').textContent = `${m}:${s < 10 ? '0' : ''}${s} / ${dm}:${ds < 10 ? '0' : ''}${ds}`;
+      };
+
+      window.addEventListener('scroll', onRevealScroll, { passive: true });
+      onRevealScroll();
+    } else if (stickyReveal) {
+      document.querySelectorAll('#stickyReveal .lms-el, #stickyReveal .lms-sub-el, #stickyReveal .module-item').forEach(el => {
+        el.style.opacity = '1'; el.style.transform = 'none'; el.style.scale = '1';
+      });
+      const ms = document.getElementById('laptopScreen');
+      if (ms) ms.classList.add('lit');
+      const tt = document.getElementById('typewriterTarget');
+      if (tt) tt.textContent = 'Course Description';
+      const dc = document.getElementById('descContent');
+      if (dc) dc.style.opacity = '1';
+    }
+
+    // Active Link Logic for New Header
+    const currentPath = window.location.pathname;
+    const pathMapping = {
+        "/b_to_b_lms": "LMS Service",
+        "/b_to_b_website_development": "Website Development",
+        "/b_to_b_packaging_design": "Branding/Package Design",
+        "/b_to_b_3d_billboard": "3D Billboard"
+    };
+
+    Object.keys(pathMapping).forEach(path => {
+        if (currentPath.includes(path)) {
+            document.querySelectorAll('.belmans-navbar-link').forEach(link => {
+                if (link.textContent.trim() === pathMapping[path]) {
+                    link.classList.add('active-link');
+                }
+            });
+        }
+    });
+
+  });
+</script>
+
+<!-- ========== FOOTER ========== -->
+<footer class="bg-slate-900 pt-24 pb-12 text-white overflow-hidden relative">
+  <!-- Decorative Circles -->
+  <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+  <div class="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/4 w-96 h-96 bg-indigo-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-16">
+      <!-- Brand & About -->
+      <div class="space-y-8">
+        <a href="#" class="inline-block transition-transform duration-300 hover:scale-105">
+          <img src="https://d1yei2z3i6k35z.cloudfront.net/2599202/6786104c9949f_OnlyLogoTextandTaglineWhiteBG.png" alt="Belmans4Kids" class="h-12 w-auto brightness-0 invert">
+        </a>
+        <p class="text-slate-400 text-base leading-relaxed">
+          The ultimate partner for digital growth. We build high-conversion ecosystems that transform your expertise into a global legacy.
+        </p>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h4 class="text-white font-bold mb-8 text-xl flex items-center">
+          <span class="w-8 h-1 bg-blue-500 mr-3 hidden lg:block"></span>
+          Solutions
+        </h4>
+        <ul class="space-y-4">
+          <li><a href="#website-development" class="text-slate-400 hover:text-blue-400 hover:translate-x-2 inline-flex items-center transition-all group">
+            <i class="fa-solid fa-chevron-right text-[10px] mr-2 opacity-0 group-hover:opacity-100 transition-all"></i>
+            Website Development
+          </a></li>
+          <li><a href="#3d-billboard" class="text-slate-400 hover:text-blue-400 hover:translate-x-2 inline-flex items-center transition-all group">
+            <i class="fa-solid fa-chevron-right text-[10px] mr-2 opacity-0 group-hover:opacity-100 transition-all"></i>
+            3D Billboard
+          </a></li>
+          <li><a href="#lms-service" class="text-slate-400 hover:text-blue-400 hover:translate-x-2 inline-flex items-center transition-all group">
+            <i class="fa-solid fa-chevron-right text-[10px] mr-2 opacity-0 group-hover:opacity-100 transition-all"></i>
+            LMS Service
+          </a></li>
+          <li><a href="#branding" class="text-slate-400 hover:text-blue-400 hover:translate-x-2 inline-flex items-center transition-all group">
+            <i class="fa-solid fa-chevron-right text-[10px] mr-2 opacity-0 group-hover:opacity-100 transition-all"></i>
+            Branding & Package Design
+          </a></li>
+        </ul>
+      </div>
+
+
+
+      <!-- Contact & CTA -->
+      <div>
+        <h4 class="text-white font-bold mb-8 text-xl flex items-center">
+          <span class="w-8 h-1 bg-blue-500 mr-3 hidden lg:block"></span>
+          Let's Scale
+        </h4>
+        <p class="text-slate-400 text-sm mb-6">Ready to lead your industry? Start your transformation journey today.</p>
+        <a href="https://wa.me/918412888117" class="cta-btn !w-full text-center shadow-lg shadow-blue-900/40 py-4">Book Free Consult</a>
+        <div class="mt-8 space-y-4">
+          <div class="flex items-center gap-4 text-slate-400 group cursor-pointer">
+            <div class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center group-hover:bg-blue-600 transition-all">
+              <i class="fa-solid fa-envelope text-blue-500 group-hover:text-white"></i>
+            </div>
+            <a href="mailto:hello@belmansbusiness.com" class="hover:text-white transition-colors">hello@belmansbusiness.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</footer>
+<div id="belmansModal" class="hidden fixed inset-0 z-[2147483647] flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 overflow-y-auto py-10" style="background-color: #0f172a !important;">
+  <div class="absolute inset-0" id="belmansBackdrop"></div>
+  <div class="bg-white w-full max-w-2xl mx-4 rounded-2xl shadow-2xl relative z-10 transform scale-95 transition-all duration-300 translate-y-4" id="belmansContent">
+    <button id="belmansClose" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition-colors">
+      <i class="fa-solid fa-xmark text-xl"></i>
+    </button>
+    <div class="p-8">
+      <div class="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center mb-6 mx-auto text-3xl text-blue-600 shadow-sm border border-blue-100" id="belmansIcon"></div>
+      <h3 class="text-2xl font-bold text-center text-slate-800 mb-2" id="belmansTitle"></h3>
+      <p class="text-slate-500 text-center mb-8" id="belmansSubtitle"></p>
+      <div class="prose prose-slate max-w-none" id="belmansBody">
+        <!-- Dynamic Content -->
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
